@@ -35,6 +35,17 @@ const headerVariant = {
 // Related pages are clustered so the main navbar remains short and easy to scan.
 const NAV_CLUSTERS = [
   {
+    label:"MONITORING",
+    description:"Real-time insights and alerts",
+    items:[
+      {
+        to: "https://to-monitoring.vercel.app/",
+        label: "Monitoring",
+        description: "Real-time insights and alerts"
+      }
+    ]
+  },
+  {
     label: "Learn",
     description: "Courses and guided learning",
     items: [
