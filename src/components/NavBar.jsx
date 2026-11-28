@@ -35,7 +35,7 @@ const headerVariant = {
 // Related pages are clustered so the main navbar remains short and easy to scan.
 const NAV_CLUSTERS = [
   {
-    label:"MONITORING",
+    label:"Workspace -Beta ",
     description:"Real-time insights and alerts",
     items:[
       {
