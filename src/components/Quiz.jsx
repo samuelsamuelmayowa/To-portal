@@ -731,7 +731,7 @@ const Quiz = ({ data }) => {
         <h3 className="text-lg font-semibold mb-4">
           Question {currentQuestion + 1} of {questions.length}
         </h3>
-        <p className="text-gray-700 mb-6">{q.question}</p>
+        <p className="text-gray-700 mb-6 whitespace-pre-wrap break-words">{q.question}</p>
         {q && (
           <pre className="bg-gray-100 text-xs p-2 rounded mb-4">
             {JSON.stringify(answers[currentQuestion], null, 2)}
@@ -774,7 +774,7 @@ const Quiz = ({ data }) => {
                   className="mr-2"
                 />
 
-                {option}
+                <span className="whitespace-pre-wrap break-words">{option}</span>
               </label>
             );
           })}
