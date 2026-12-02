@@ -1,48 +1,133 @@
-import { useEffect, useRef, useState } from 'react';
-import { execute, initialState, openEditor, saveEditor, help } from '../lib/linuxEngine.mjs';
-import './LinuxStudio.css';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Terminal } from '@xterm/xterm';
+import { FitAddon } from '@xterm/addon-fit';
+import '@xterm/xterm/css/xterm.css';
+import { cookieAuthApi } from '../lib/cookieAuth';
+import { useStateContext } from '../context/ContextProvider';
 import logo from '../assets/images/logo2.png';
+import './LinuxStudio.css';
 
-const tracks = [
- { title:'Linux foundations', labs:[['Identify your server','whoami\nhostname\npwd\ncat /etc/os-release'],['Build course folders','mkdir -p ~/to-linux/foundations ~/to-linux/evidence\ncd ~/to-linux/foundations\npwd\ntouch hello.txt\nls -l'],['Write your first file','printf "My first Linux lab\\n" > hello.txt\ncat hello.txt\ncp hello.txt hello-copy.txt\nmv hello-copy.txt welcome.txt\nls -l'],['Prove navigation','cd /etc\npwd\ncd ~/to-linux/foundations\npwd > ../evidence/foundations-path.txt\ncat ../evidence/foundations-path.txt']] },
- {title:'Files and text processing',labs:[['Create a sample log','mkdir -p ~/to-linux/files\ncd ~/to-linux/files\nprintf "INFO started\\nERROR login\\nINFO ready\\nWARNING disk\\nERROR timeout\\n" > app.log\ncat -n app.log'],['Search and save evidence','grep -n ERROR app.log\ngrep ERROR app.log > errors.txt\nwc -l errors.txt\nfind ~/to-linux/files -type f -name "*.txt"'],['Edit and append','nano review.txt\nprintf "Follow up on timeout\\n" >> review.txt\ncat review.txt\ncp -i review.txt review-copy.txt\nmv -i review-copy.txt final-review.txt'],['Back up and restore','cd ~/to-linux\ntar -czf files-backup.tar.gz files\ntar -tzf files-backup.tar.gz\nmkdir -p restore2\ntar -xzf files-backup.tar.gz -C restore2\ndiff files/app.log restore2/files/app.log']]},
- {title:'Users and permissions',labs:[['Protect a private file','mkdir -p ~/to-linux/access/private\nchmod 700 ~/to-linux/access/private\nprintf "practice only\\n" > ~/to-linux/access/private/secret.txt\nchmod 600 ~/to-linux/access/private/secret.txt\nls -ld ~/to-linux/access/private\nls -l ~/to-linux/access/private/secret.txt'],['Create an account and team','sudo adduser labreader\nsudo groupadd tolab\nsudo usermod -aG tolab labreader\nid labreader'],['Share a report','sudo mkdir -p /tmp/to-linux-demo\nsudo chmod 755 /tmp/to-linux-demo\nprintf "Team report\\n" | sudo tee /tmp/to-linux-demo/report.txt\nsudo chown root:tolab /tmp/to-linux-demo/report.txt\nsudo chmod 640 /tmp/to-linux-demo/report.txt\nsudo -u labreader cat /tmp/to-linux-demo/report.txt'],['Break and repair access','sudo chmod 600 /tmp/to-linux-demo/report.txt\nsudo -u labreader cat /tmp/to-linux-demo/report.txt\nsudo chmod 640 /tmp/to-linux-demo/report.txt\nsudo -u labreader cat /tmp/to-linux-demo/report.txt']]},
- {title:'Processes, services and networks',labs:[['Manage a process','sleep 300 &\nlab_pid=$!\nps -p "$lab_pid" -o pid,comm\nkill "$lab_pid"\nps -p "$lab_pid" -o pid,comm'],['Install a web service','sudo apt update\nsudo apt install nginx curl\nsudo systemctl enable --now nginx\nsystemctl is-active nginx\ncurl -I http://127.0.0.1'],['Diagnose an outage','sudo systemctl stop nginx\ncurl -I --max-time 5 http://127.0.0.1\nsystemctl is-active nginx\nsudo journalctl -u nginx -n 15 --no-pager\nsudo systemctl start nginx\ncurl -I http://127.0.0.1'],['Collect a baseline','mkdir -p ~/to-linux/evidence\nip -br addr\nip route\nsudo ss -ltnp\ndf -h > ~/to-linux/evidence/operations-disk.txt\nfree -h\nswapon --show']]},
- {title:'Bash and automation',labs:[['Health check script · VM required','Use the dedicated Ubuntu VM for the workbook healthcheck.sh, bash -n, script execution and generated reports.'],['Scheduled reports · VM required','Use the dedicated VM for crontab -e, actual scheduling and verification.'],['Publish the final page','sudo cp -n /var/www/html/index.nginx-debian.html /var/www/html/index.nginx-debian.html.lab-backup\nprintf "<h1>T.O Analytics Linux Lab</h1>\\n" | sudo tee /var/www/html/index.nginx-debian.html\ncurl http://127.0.0.1\nsystemctl is-active nginx']]}
+const HOME = '/home/student';
+const guides = [
+  { title: 'Get around', intro: 'Your terminal starts in your saved home folder. Linux paths are case-sensitive.', commands: [
+    ['whoami', 'Show which account you are using.'], ['pwd', 'Show your current directory.'], ['ls -la', 'List files, including hidden files, with ownership and permissions.'], ['mkdir -p ~/practice', 'Create your own practice folder. -p also creates missing parents.'], ['cd ~/practice', 'Move into the practice folder.'], ['cd ..', 'Move up one directory.'] ] },
+  { title: 'Create & edit files', intro: 'Try these commands in your home folder or your own practice folder.', commands: [
+    ['touch hello.txt', 'Create an empty file.'], ['printf "Hello Linux\\n" > hello.txt', 'Write a line. > replaces the file contents.'], ['cat hello.txt', 'Print the contents of a file.'], ['printf "Another line\\n" >> hello.txt', 'Append a line without replacing the existing text.'], ['nano hello.txt', 'Edit a file. In nano: Ctrl+O, Enter to save; Ctrl+X to exit.'], ['cp hello.txt hello-copy.txt', 'Make a separate copy.'], ['mv hello-copy.txt welcome.txt', 'Rename the copy.'] ] },
+  { title: 'Search a log', intro: 'Create the sample log first. A pipe passes output from one command into another.', commands: [
+    ['printf "INFO started\\nERROR login\\nINFO ready\\nWARNING disk\\nERROR timeout\\n" > app.log', 'Create the five-line practice log from the workbook.'], ['cat -n app.log', 'Read the log with line numbers.'], ['grep -n ERROR app.log', 'Find ERROR events, including their line numbers.'], ['grep ERROR app.log | wc -l', 'Count matching lines. Expect 2 for the sample log.'], ['grep ERROR app.log > errors.txt', 'Save just the matching events.'], ['find . -type f -name "*.txt"', 'Find text files below your current directory.'] ] },
+  { title: 'Protect your files', intro: 'Practise permissions on files you own. This workspace does not grant sudo or account administration.', commands: [
+    ['printf "Practice only\\n" > secret.txt', 'Create a file to protect.'], ['chmod 600 secret.txt', 'Give the owner read/write access; deny group and other access.'], ['ls -l secret.txt', 'Inspect the permissions. Expect -rw-------.'], ['mkdir -p private', 'Create a private folder.'], ['chmod 700 private', 'Only the owner can read, write, and enter this folder.'], ['ls -ld private', 'Inspect the directory itself rather than its contents.'] ] },
+  { title: 'Back up & restore', intro: 'Create a small source folder, archive it, then compare the restored file.', commands: [
+    ['mkdir -p ~/backup-demo/source ~/backup-demo/restored', 'Prepare source and restore folders.'], ['cd ~/backup-demo', 'Run the following commands from this folder.'], ['printf "Backup practice\\n" > source/note.txt', 'Create a small sample file.'], ['tar -czf backup.tar.gz source', 'Archive the source folder outside its own directory.'], ['tar -tzf backup.tar.gz', 'Inspect the archive before restoring it.'], ['tar -xzf backup.tar.gz -C restored', 'Extract the archive into the restore folder.'], ['diff source/note.txt restored/source/note.txt', 'No output means the two files match.'] ] },
+  { title: 'Processes & scripts', intro: 'This is a real Bash shell. Variables and working directory stay in your connected terminal.', commands: [
+    ['sleep 300 &', 'Start a background process.'], ['lab_pid=$!', 'Save the latest background process ID.'], ['ps -p "$lab_pid" -o pid,comm', 'Inspect that process.'], ['kill "$lab_pid"', 'Stop the process you started.'], ['nano healthcheck.sh', 'Write your own script using commands from the workbook.'], ['bash -n healthcheck.sh', 'Check Bash syntax without executing the script.'], ['bash healthcheck.sh', 'Run your script as your student account.'], ['df -h', 'Inspect the sandbox’s visible filesystem usage.'], ['free -h', 'Inspect the environment’s reported memory.'] ] }
 ];
-const trackInfo = [
- {level:'Essentials', icon:'>_', goal:'Find your bearings on an unfamiliar server. Navigate, create files and capture evidence.'},
- {level:'Core skills', icon:'~/ ', goal:'Turn raw logs into useful evidence, edit reports and verify a restored backup.'},
- {level:'Administration', icon:'rwx', goal:'Control who can read a report, reproduce a permissions failure and repair access.'},
- {level:'Operations', icon:'◎', goal:'Investigate an unavailable service, restore it and collect a system baseline.'},
- {level:'Advanced practice', icon:'$_', goal:'Take your skills to a dedicated VM with health checks, scheduled reports and a web page.'}
-];
-const welcome=[{output:'T.O. Linux Studio · Ubuntu 24.04 training simulation\nType help to see available commands. Run one command at a time.\nNo real server, package downloads or network requests are involved.\n'}];
-export default function LinuxStudio(){
- const [state,setState]=useState(initialState), [entries,setEntries]=useState(welcome), [command,setCommand]=useState(''),[history,setHistory]=useState([]),[historyIndex,setHistoryIndex]=useState(0),[track,setTrack]=useState(0),[lab,setLab]=useState(0),[editor,setEditor]=useState(null);
- const [mode,setMode]=useState('guided');
- const [completed,setCompleted]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('to-linux-practice')||'[]');return Array.isArray(saved)?[...new Set(saved.filter(key=>typeof key==='string'&&/^\d+:\d+$/.test(key)&&tracks[Number(key.split(':')[0])]?.labs[Number(key.split(':')[1])]))]:[]}catch{return []}});
- useEffect(()=>{try{localStorage.setItem('to-linux-practice',JSON.stringify(completed))}catch{/* Storage may be unavailable. */}},[completed]);
- const terminal=useRef(null),field=useRef(null);
- const prompt=`student@to-linux:${state.cwd.replace(/^\/home\/student(?=\/|$)/,'~')}$`;
- useEffect(()=>{if(terminal.current)terminal.current.scrollTop=terminal.current.scrollHeight},[entries]);
- const append=(entry)=>setEntries(old=>[...old,entry].slice(-250));
- function submit(e){e.preventDefault();if(!command.trim())return;const line=command;setCommand('');const next=[...history,line].slice(-200);setHistory(next);setHistoryIndex(next.length);const edit=openEditor(state,line);if(edit){append({prompt,command:line,output:edit.error||'Opened virtual editor.\n',error:!!edit.error});if(!edit.error)setEditor(edit);return}const result=execute(state,line);setState(result.state);if(result.clear)setEntries([]);else append({prompt,command:line,output:result.output,error:result.error});}
- function keydown(e){if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const next=Math.max(0,Math.min(history.length,historyIndex+(e.key==='ArrowUp'?-1:1)));setHistoryIndex(next);setCommand(history[next]||'')}if(e.ctrlKey&&e.key==='l'){e.preventDefault();setEntries([])}}
- function reset(){if(!window.confirm('Reset this virtual machine? All files and command history in this session will be lost.'))return;setState(initialState());setEntries(welcome);setHistory([]);setHistoryIndex(0);setCommand('');setEditor(null);}
- function download(){const text=entries.map(e=>[e.command?`${e.prompt} ${e.command}`:'',e.output].filter(Boolean).join('\n')).join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='to-linux-session.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
- const current=tracks[track].labs[lab];
- const missionKey=`${track}:${lab}`;
- const practiced=completed.includes(missionKey);
- const total=tracks.reduce((count,t)=>count+t.labs.length,0);
- function togglePractice(){setCompleted(old=>practiced?old.filter(key=>key!==missionKey):[...old,missionKey])}
- return <main className="tolinux"><header className="tolinux-header">
-    {/* <div className="tolinux-identity"><a href="/" aria-label="T.O. Analytics home"><img src={logo} alt="T.O. Analytics"/></a><span>LEARNING / LINUX LAB</span></div><div className="tolinux-status"><i/> Sandbox online <small>Ubuntu 24.04 simulation</small></div> */}
-    </header>
- {/* <section className="tolinux-hero"><div><div className="tolinux-brand">HANDS-ON SYSTEMS LEARNING</div><h1>Your terminal.<br/><em>Your next breakthrough.</em></h1><p>Explore a skill. Take on a mission. Build confidence by doing.<br/>An open workspace for your Linux journey — at your own pace.</p></div><div className="tolinux-progress"><strong>{completed.length}<span> / {total}</span></strong><p>Missions marked practiced</p><progress max={total} value={completed.length} aria-label="Missions marked practiced"/><small>Choose any track. No weekly schedule.</small></div></section> */}
- <nav className="tolinux-tracks" aria-label="Linux skill tracks">{tracks.map((t,i)=><button key={t.title} aria-pressed={track===i} className={track===i?'active':''} onClick={()=>{setTrack(i);setLab(0)}}><span className="tolinux-trackicon">{trackInfo[i].icon}</span><small>{trackInfo[i].level}</small><strong>{t.title}</strong><span>{t.labs.filter((_,n)=>completed.includes(`${i}:${n}`)).length} / {t.labs.length} practiced <b>↗</b></span></button>)}</nav>
- <div className="tolinux-layout"><aside className="tolinux-sidebar"><small>MISSION LIBRARY</small><h2>{tracks[track].title}</h2><p>{trackInfo[track].goal}</p>{tracks[track].labs.map(([title],i)=><button key={title} aria-pressed={lab===i} className={lab===i?'active':''} onClick={()=>setLab(i)}><span>{completed.includes(`${track}:${i}`)?'✓':'◇'}</span><strong>{title}</strong></button>)}<div className="tolinux-note"><strong>Your workspace</strong><p>Terminal files last for this visit. Export your transcript before leaving. Practice marks are saved on this browser.</p></div></aside>
- <section className="tolinux-main"> <div className="tolinux-lab"><div className="tolinux-labhead"><div><small>{trackInfo[track].level.toUpperCase()} / MISSION {lab+1}</small><h2>{current[0]}</h2></div><div className="tolinux-modes" aria-label="Practice mode"><button aria-pressed={mode==='guided'} onClick={()=>setMode('guided')}>Guided</button><button aria-pressed={mode==='challenge'} onClick={()=>setMode('challenge')}>Challenge</button></div></div><p>{trackInfo[track].goal}</p><div className="tolinux-brief"><strong>{mode==='challenge'?'Your challenge':'Mission briefing'}</strong><p>{mode==='challenge'?`Complete “${current[0]}” from memory. Inspect your results in the terminal, then reveal the guide if you need a hint.`:'Read each command, predict what it will do, then run it and inspect the output. Select a command to load it into the terminal.'}</p><small>{lab>0?'Setup: earlier missions in this track may create files, users or services needed here. Select them from the mission library to prepare.':'Start here to prepare this track’s workspace.'} {track===4?'Web page practice also needs nginx from the Operations track.':''}</small>{current[0]==='Edit and append'&&<p>In the editor, enter “Reviewed the sample log.” and save your file.</p>}</div>{current[0].includes('VM required')?<p>{current[1]}</p>:mode==='guided'?<div className="tolinux-commands">{current[1].split('\n').map((line,i)=><button key={i} onClick={()=>{setCommand(line);field.current?.focus()}} title="Load command into terminal"><code><small>{String(i+1).padStart(2,'0')}</small> {line}</code><span>Load ↗</span></button>)}</div>:<button className="tolinux-reveal" onClick={()=>setMode('guided')}>Reveal command guide ↗</button>}<div className="tolinux-reflect"><div><strong>Check your understanding</strong><p>Can you explain the result and repeat this task without the guide?</p></div><button aria-pressed={practiced} onClick={togglePractice}>{practiced?'✓ Marked practiced':'Mark as practiced'}</button></div></div><div className="tolinux-console"><div className="tolinux-toolbar"><div><strong>Terminal</strong><small> / student@to-linux</small></div><div><button onClick={download}>Export transcript</button><button onClick={()=>setEntries([])}>Clear</button><button onClick={reset}>Reset lab</button></div></div><div className="tolinux-terminal" ref={terminal} role="log" aria-label="Linux terminal output" tabIndex={0}>{entries.map((e,i)=><div key={i} className="tolinux-entry">{e.command&&<div><span className="tolinux-prompt">{e.prompt}</span> {e.command}</div>}<pre className={e.error?'tolinux-error':''}>{e.output}</pre></div>)}</div><form className="tolinux-input" onSubmit={submit}><label htmlFor="tolinux-cmd">{prompt}</label><input id="tolinux-cmd" ref={field} autoComplete="off" spellCheck={false} value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={keydown} placeholder="Type a command" aria-label="Linux command"/><button type="submit">Run ↵</button></form>
- {editor&&<div className="tolinux-editor"><div><strong>Virtual nano editor · {editor.path}</strong><small> Plain text editor, not real nano.</small></div><textarea aria-label="Virtual file contents" value={editor.text} onChange={e=>setEditor({...editor,text:e.target.value})}/><div><button onClick={()=>{const r=saveEditor(state,editor);setState(r.state);append({output:r.output,error:r.error});if(!r.error){setEditor(null);field.current?.focus()}}}>Save & close</button><button onClick={()=>setEditor(null)}>Discard changes</button></div></div>}
-</div><details className="tolinux-help"><summary>Command reference and limitations</summary><p>{help}</p><p>Outputs are educational approximations. Permissions, processes, archives, networking and packages are modeled, not full Linux implementations. No authentication is added here; use the website’s existing access policy.</p></details></section></div></main>;
+
+export default function LinuxStudio() {
+  const { user, authLoading } = useStateContext();
+  const [phase, setPhase] = useState('idle');
+  const [enabled, setEnabled] = useState(null);
+  const [message, setMessage] = useState('');
+  const [topic, setTopic] = useState(0);
+  const [directory, setDirectory] = useState(HOME);
+  const [listing, setListing] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [fileError, setFileError] = useState('');
+  const [filesBusy, setFilesBusy] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(true);
+  const host = useRef(null), terminal = useRef(null), socket = useRef(null), fit = useRef(null);
+  const connectionVersion = useRef(0), fileVersion = useRef(0), transcript = useRef('');
+  const connected = phase === 'connected';
+  const busy = phase === 'connecting';
+  const disconnect = useCallback(() => { connectionVersion.current++; fileVersion.current++; socket.current?.close(); }, []);
+
+  const loadFiles = useCallback(async (path = HOME) => {
+    const version = ++fileVersion.current;
+    setFilesBusy(true); setFileError('');
+    try {
+      const { data } = await cookieAuthApi.get('/api/linux-lab/files', { params: { path } });
+      if (fileVersion.current !== version) return;
+      if (data.type === 'directory') { setListing(data); setDirectory(data.path); setPreview(null); }
+      else setPreview(data);
+    } catch (error) { if (fileVersion.current === version) setFileError(error.response?.data?.message || 'Unable to refresh files.'); }
+    finally { if (fileVersion.current === version) setFilesBusy(false); }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    setEnabled(null); setMessage(''); setPhase('idle'); setListing(null); setPreview(null); setDirectory(HOME);
+    if (user) cookieAuthApi.get('/api/linux-lab/status').then(({ data }) => { if (!cancelled) setEnabled(data.enabled); }).catch(error => {
+      if (!cancelled) setMessage(error.response?.status === 401 ? 'Sign in again to connect your student workspace.' : 'The online terminal backend is not available yet.');
+    });
+    return () => { cancelled = true; disconnect(); };
+  }, [user, disconnect]);
+
+  useEffect(() => {
+    if (!host.current || !user || authLoading) return;
+    const term = new Terminal({ cursorBlink: true, fontFamily: 'Consolas, ui-monospace, monospace', fontSize: 13, scrollback: 3000, allowProposedApi: false, theme: { background: '#171020', foreground: '#f1e9f7', cursor: '#cf8fff', selectionBackground: '#703e9766' } });
+    const addon = new FitAddon(); term.loadAddon(addon); term.open(host.current);
+    terminal.current = term; fit.current = addon; transcript.current = '';
+    term.writeln('Your Linux workspace'); term.writeln('Connect to open your terminal. Your home folder is saved between visits.');
+    const onData = term.onData(data => { if (socket.current?.readyState === WebSocket.OPEN && phaseRef.current === 'connected') socket.current.send(JSON.stringify({ type: 'input', data })); });
+    const resize = () => { try { addon.fit(); if (socket.current?.readyState === WebSocket.OPEN) socket.current.send(JSON.stringify({ type: 'resize', cols: term.cols, rows: term.rows })); } catch { /* Hidden panels may not have dimensions. */ } };
+    const observer = new ResizeObserver(resize); observer.observe(host.current); resize();
+    return () => { onData.dispose(); observer.disconnect(); term.dispose(); terminal.current = null; fit.current = null; };
+  }, [user, authLoading]);
+  const phaseRef = useRef(phase);
+  useEffect(() => { phaseRef.current = phase; }, [phase]);
+
+  async function connect() {
+    const version = ++connectionVersion.current;
+    socket.current?.close(); setPhase('connecting'); phaseRef.current = 'connecting'; setMessage('Starting your saved workspace…');
+    try {
+      const { data } = await cookieAuthApi.post('/api/linux-lab/connect');
+      if (connectionVersion.current !== version) return;
+      const url = new URL(data.terminalUrl);
+      if (!['wss:', ...(import.meta.env.DEV ? ['ws:'] : [])].includes(url.protocol)) throw new Error('Invalid terminal connection.');
+      const ws = new WebSocket(url.href); ws.binaryType = 'arraybuffer'; socket.current = ws;
+      const startupTimer = setTimeout(() => { if (phaseRef.current !== 'connected') ws.close(1000, 'The runner took too long to start. Please reconnect.'); }, 30000);
+      terminal.current?.clear();
+      ws.onmessage = event => {
+        if (connectionVersion.current !== version) return;
+        if (typeof event.data === 'string') {
+          let message; try { message = JSON.parse(event.data); } catch { return; }
+          if (message.type === 'ready') {
+            clearTimeout(startupTimer);
+            phaseRef.current = 'connected'; setPhase('connected'); setMessage('Connected. Files in /home/student are saved for your next visit.');
+            try { fit.current?.fit(); } catch { /* Can retry on resize. */ }
+            ws.send(JSON.stringify({ type: 'resize', cols: terminal.current?.cols || 100, rows: terminal.current?.rows || 28 }));
+            terminal.current?.focus(); loadFiles(HOME);
+          }
+        } else { terminal.current?.write(new Uint8Array(event.data)); transcript.current = (transcript.current + new TextDecoder().decode(event.data)).slice(-500000); }
+      };
+      ws.onclose = event => { clearTimeout(startupTimer); if (connectionVersion.current !== version) return; phaseRef.current = 'idle'; setPhase('idle'); setMessage(event.reason || 'Disconnected. Reconnect to return to your saved files.'); };
+      ws.onerror = () => { if (connectionVersion.current === version) setMessage('Could not reach the Linux runner. Your saved files have not been reset.'); };
+    } catch (error) { if (connectionVersion.current === version) { setPhase('idle'); setMessage(error.response?.data?.message || error.message || 'Unable to start the terminal.'); } }
+  }
+  async function stop() {
+    ++connectionVersion.current; socket.current?.close(); phaseRef.current = 'idle'; setPhase('stopping');
+    try { await cookieAuthApi.post('/api/linux-lab/stop'); setMessage('Session stopped. Your home folder is saved for later.'); }
+    catch (error) { setMessage(error.response?.data?.message || 'Disconnected. The runner will stop idle sessions automatically.'); }
+    finally { setPhase('idle'); }
+  }
+  function insert(command) { if (!connected || !terminal.current) return; terminal.current.paste(command); terminal.current.focus(); }
+  function exportTranscript() {
+    const url = URL.createObjectURL(new Blob([transcript.current], { type: 'text/plain' }));
+    const link = document.createElement('a'); link.href = url; link.download = 'linux-terminal-session.txt'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const parent = directory === HOME ? HOME : directory.slice(0, directory.lastIndexOf('/')) || HOME;
+  return <main className="linux-online">
+    <header className="linux-header"><Link to="/" aria-label="T.O. Analytics home"><img src={logo} alt="T.O. Analytics" /></Link><span>LEARN / LINUX TERMINAL</span><div className="linux-session-status"><i className={connected ? 'on' : ''} />{connected ? 'Connected' : busy ? 'Connecting' : 'Offline'}</div></header>
+    <div className="linux-heading"><div><small>YOUR OWN LINUX WORKSPACE</small><h1>Learn by doing.</h1><p>Create folders. Write files. Try commands. Pick up where you left off.</p></div><button onClick={() => setHelpOpen(!helpOpen)} aria-expanded={helpOpen}>{helpOpen ? 'Hide command help' : 'Show command help'}</button></div>
+    {authLoading ? <div className="linux-notice">Checking your student account…</div> : !user ? <div className="linux-notice"><strong>Sign in to open your personal terminal.</strong><p>Your saved home folder belongs to your student account.</p><Link to="/login">Sign in →</Link></div> : <>
+      {enabled === false && <div className="linux-notice"><strong>The online terminal is being prepared.</strong><p>Your administrator needs to connect the Linux runner before sessions can start.</p></div>}
+      <div className={`linux-workspace ${helpOpen ? '' : 'without-help'}`}>
+        <section className="linux-terminal-panel" aria-label="Student Linux terminal"><div className="linux-toolbar"><div><strong>Terminal</strong><span>student · saved home</span></div><div><button onClick={exportTranscript}>Export</button>{connected ? <button onClick={stop}>Stop session</button> : <button className="primary" disabled={enabled !== true || busy || phase === 'stopping'} onClick={connect}>{busy ? 'Starting…' : phase === 'stopping' ? 'Stopping…' : 'Connect'}</button>}</div></div><div ref={host} className="linux-terminal" /><div className="linux-connection-message" role="status">{message || 'Your terminal runs in an isolated Linux environment. Connect when you are ready.'}</div><div className="linux-terminal-tips">Tab completes paths <span>↑ recalls commands</span><span>Ctrl+C interrupts</span><span>Ctrl+L clears the screen</span></div></section>
+        {helpOpen && <aside className="linux-command-help"><div className="linux-panel-heading"><h2>Command help</h2><small>From your Linux workbook</small></div><label htmlFor="linux-topic">What would you like to practise?</label><select id="linux-topic" value={topic} onChange={event => setTopic(Number(event.target.value))}>{guides.map((guide, index) => <option key={guide.title} value={index}>{guide.title}</option>)}</select><p>{guides[topic].intro}</p><div className="linux-guide-list">{guides[topic].commands.map(([command, explanation]) => <div key={command}><button disabled={!connected} onClick={() => insert(command)} title="Insert command without running it"><code>{command}</code><span>Insert ↗</span></button><p>{explanation}</p></div>)}</div><small>Insert adds text to your shell. Check the line, then press Enter. During an editor or another running program, type commands only after returning to the shell.</small></aside>}
+        <section className="linux-saved-files"><div className="linux-panel-heading"><div><h2>Your saved files</h2><small>The file browser is independent of the terminal’s current directory.</small></div><button disabled={!connected || filesBusy} onClick={() => loadFiles(directory)}>{filesBusy ? 'Loading…' : 'Refresh'}</button></div><div className="linux-file-path"><button disabled={!connected || directory === HOME || filesBusy} onClick={() => loadFiles(parent)}>↑ Parent</button><button disabled={!connected || filesBusy} onClick={() => loadFiles(HOME)}>Home</button><code>{directory}</code></div>{fileError && <p role="alert" className="linux-error">{fileError}</p>}{!listing ? <p>Connect to browse your saved home folder.</p> : <div className="linux-file-list">{listing.entries.length ? listing.entries.map(entry => <button key={entry.path} disabled={!connected || entry.type === 'link' || filesBusy} onClick={() => loadFiles(entry.path)}><span>{entry.type === 'directory' ? '▸' : entry.type === 'link' ? '↗' : '≡'} {entry.name}</span><small>{entry.mode} · {entry.size} B</small></button>) : <p>This folder is empty. Create your first file in the terminal, then refresh.</p>}</div>}{preview && <div className="linux-preview"><div><code>{preview.path}</code><button onClick={() => setPreview(null)}>Close preview</button></div><pre>{preview.text || '(empty file)'}</pre>{preview.truncated && <small>Showing the first 64 KB.</small>}</div>}</section>
+      </div>
+    </>}
+    <p className="linux-boundaries">Saved location: <code>/home/student</code>. Temporary folders are cleared when the session stops. This workspace supports Bash and the workbook’s file, text, process, and backup exercises. Sudo, systemd services, cron scheduling, and internet access require a separate full VM lab.</p>
+  </main>;
 }

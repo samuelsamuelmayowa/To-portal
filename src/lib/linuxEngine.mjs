@@ -29,7 +29,7 @@ function run(s,a,input,u='student',background=false){let [c,...args]=a;if(!c)ret
  switch(c){
  case 'help':return help+'\n';case 'pwd':return s.cwd+'\n';case 'whoami':return u+'\n';case 'hostname':return 'to-linux\n';case 'clear':return '';
  case 'cd':{const p=P(rest[0]);if(access(s,p,u,1).type!=='dir')fail('Not a directory');s.cwd=p;return ''}
- case 'ls':{let ps=targets.length?targets.map(P):[s.cwd];const self=opts.some(x=>x.includes('d'));let out=[];for(const p of ps){const n=access(s,p,u,4);const children=n.type==='dir'&&!self?Object.keys(s.fs).filter(k=>k!==p&&parent(k)===p&&(opts.some(x=>x.includes('a'))||!base(k).startsWith('.'))).sort():[p];out.push(...children.map(k=>opts.some(x=>x.includes('l'))?listRow(s,k):base(k)))}return out.length?out.join('\n')+'\n':''}
+ case 'ls':{let ps=targets.length?targets.map(P):[s.cwd];const self=opts.some(x=>x.includes('d'));let out=[];for(const p of ps){const n=get(s,p);if(n.type==='dir')access(s,p,u,4);else access(s,parent(p),u,1);const children=n.type==='dir'&&!self?Object.keys(s.fs).filter(k=>k!==p&&parent(k)===p&&(opts.some(x=>x.includes('a'))||!base(k).startsWith('.'))).sort():[p];out.push(...children.map(k=>opts.some(x=>x.includes('l'))?listRow(s,k):base(k)))}return out.length?out.join('\n')+'\n':''}
  case 'mkdir':for(const x of rest)mkdir(s,P(x),u,opts.includes('-p'));return '';
  case 'touch':for(const x of targets){const p=P(x);if(s.fs[p])access(s,p,u,2);else write(s,p,'',u)}return '';
  case 'echo':return args.join(' ')+'\n';case 'printf':{let i=1;return fmt((args[0]||'').replace(/%s/g,()=>args[i++]||''))}

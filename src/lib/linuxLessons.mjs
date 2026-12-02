@@ -42,7 +42,7 @@ export const lessons = [
   {
     id: 'permissions', title: 'Understand access', icon: 'rwx', subtitle: 'Owners & permissions',
     concept: 'Linux permissions are assigned to the owner, group and everyone else. Each digit combines read (4), write (2) and execute (1). A prepared report is owned by root and shared with labreader’s group.',
-    setup: ['sudo adduser labreader', 'sudo groupadd tolab', 'sudo usermod -aG tolab labreader', 'sudo mkdir -p /tmp/team', 'printf "Team report\\n" | sudo tee /tmp/team/report.txt', 'sudo chown root:tolab /tmp/team/report.txt', 'sudo chmod 600 /tmp/team/report.txt'],
+    setup: ['sudo adduser labreader', 'sudo groupadd tolab', 'sudo usermod -aG tolab labreader', 'sudo mkdir -p /tmp/team', 'printf "Team report\\n" | sudo tee /tmp/team/report.txt', 'sudo chown root:tolab /tmp/team/report.txt', 'sudo chmod 600 /tmp/team/report.txt', 'cd /tmp/team'],
     steps: [
       { task: 'Inspect ownership and permissions', command: 'ls -l /tmp/team/report.txt', why: '600 means the owner can read and write (6), but the group and everyone else have no access (0). The file is owned by root.', expect: '-rw------- and root tolab appear in the listing.', check: outputHas('-rw-------') },
       { task: 'Try reading as the other account', command: 'sudo -u labreader cat /tmp/team/report.txt', why: 'sudo -u runs the read as labreader. A permission failure is the expected result: membership alone does not grant access when the group digit is 0.', expect: 'Permission denied. This is a successful experiment, not a mistake.', check: (_state, r) => !!r.error && r.output.includes('Permission denied') },
