@@ -128,7 +128,9 @@ export default function LinuxStudio() {
   }
   const parent = directory.slice(0, directory.lastIndexOf('/')) || '/';
   return <main className="linux-online">
-    <header className="linux-header"><Link to="/" aria-label="T.O. Analytics home"><img src={logo} alt="T.O. Analytics" /></Link><span>LEARN / LINUX SIMULATOR</span><div className="linux-session-status"><i className={ready ? 'on' : ''} />{ready ? phase === 'saving' ? 'Saving…' : 'Saved workspace' : 'Not loaded'}</div></header>
+    {/* <header className="linux-header"><Link to="/" aria-label="T.O. Analytics home"><img src={logo} alt="T.O. Analytics" /></Link><span>LEARN / LINUX SIMULATOR</span><div className="linux-session-status"><i className={ready ? 'on' : ''} />{ready ? phase === 'saving' ? 'Saving…' : 'Saved workspace' : 'Not loaded'}</div></header> */}
+
+
     <div className="linux-heading"><div><small>YOUR OWN PRACTICE WORKSPACE</small><h1>Learn by doing.</h1><p>Create folders. Write files. Try commands. Pick up where you left off.</p></div><button onClick={() => setHelpOpen(!helpOpen)} aria-expanded={helpOpen}>{helpOpen ? 'Hide command help' : 'Show command help'}</button></div>
     {authLoading ? <div className="linux-notice">Checking your student account…</div> : !identity ? <div className="linux-notice"><strong>Sign in to open your saved workspace.</strong><p>Your files belong to your student account.</p><Link to="/login">Sign in →</Link></div> : !ready ? <div className="linux-notice" role="status"><p>{message}</p>{phase === 'error' && <button onClick={openWorkspace}>Retry loading</button>}</div> : <div className={`linux-workspace ${helpOpen ? '' : 'without-help'}`}>
       <section className="linux-terminal-panel" aria-label="Linux learning terminal"><div className="linux-toolbar"><div><strong>Terminal</strong><span>Simulator · saved to your account</span></div><div><button onClick={exportTranscript}>Export</button><button onClick={() => setEntries([])}>Clear screen</button></div></div>
