@@ -12,6 +12,9 @@ const LazyBlogPage = React.lazy(() => import("./pages/BlogPage"));
 const LazySplunkOrientation = React.lazy(
   () => import("./pages/SplunkOrientation"),
 );
+const LazyLinuxStudio = React.lazy(
+  () => import("./pages/LinuxStudio")
+);
 // import LoginForm from "./pages/LoginForm";
 // import AdminLoginForm from "./pages/AdminLoginForm";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
@@ -344,6 +347,10 @@ const router = createBrowserRouter([
         path: "/lab",
         element: lazyPage(LazySplunkStudio),
       },
+      {
+  path: "/linux-lab",
+  element: lazyPage(LazyLinuxStudio),
+},
       { path: "/splunk-studio", element: <CourseAccessGate courseId="splunk">{lazyPage(LazySplunkStudio)}</CourseAccessGate> },
       {
         path: "/createNewPassword",
