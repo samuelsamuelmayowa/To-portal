@@ -65,6 +65,7 @@ const NAV_CLUSTERS = [
     label: "Practice",
     description: "Hands-on tools and preparation",
     items: [
+      { to: "/linux-lab", label: "Linux Lab", description: "Practise Linux commands in your own workspace" },
       {
         to: "/toskillab",
         label: "Interview Prep",

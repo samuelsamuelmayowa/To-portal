@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cookieAuthApi } from '../lib/cookieAuth';
 import { useStateContext } from '../context/ContextProvider';
-import logo from '../assets/images/logo2.png';
+import LinuxTerminal from './LinuxTerminal';
 import './LinuxStudio.css';
 
 const HOME = '/home/student';
@@ -62,7 +62,7 @@ export default function LinuxStudio() {
     try {
       const { data } = await cookieAuthApi.post('/api/linux-lab/connect');
       if (generation.current !== requestGeneration) return;
-      if (data.mode !== 'simulator' || !Number.isSafeInteger(data.revision)) throw new Error('The simulator backend is updating. Please retry shortly.');
+      if (data.mode !== 'shell' && (data.mode !== 'simulator' || !Number.isSafeInteger(data.revision))) throw new Error('The simulator backend is updating. Please retry shortly.');
       setSession(data); setSessionOwner(identity); setPhase('ready'); setNeedsReload(false); setMessage('Workspace loaded. Your files and current directory are saved to your account.');
       setEntries([{ output: 'T.O. Analytics Linux Simulator\nType help for supported commands. Your files are saved between visits.\nCommands affect your practice workspace only.\n' }]);
       loadFiles(data.cwd, requestGeneration);
@@ -126,12 +126,13 @@ export default function LinuxStudio() {
     const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
     const link = document.createElement('a'); link.href = url; link.download = 'linux-practice-session.txt'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  if (ready && session.mode === 'shell') return <LinuxTerminal session={session} reconnect={openWorkspace} />;
   const parent = directory.slice(0, directory.lastIndexOf('/')) || '/';
   return <main className="linux-online">
     {/* <header className="linux-header"><Link to="/" aria-label="T.O. Analytics home"><img src={logo} alt="T.O. Analytics" /></Link><span>LEARN / LINUX SIMULATOR</span><div className="linux-session-status"><i className={ready ? 'on' : ''} />{ready ? phase === 'saving' ? 'Saving…' : 'Saved workspace' : 'Not loaded'}</div></header> */}
 
 
-    <div className="linux-heading"><div><small>YOUR OWN PRACTICE WORKSPACE</small><h1>Learn by doing.</h1><p>Create folders. Write files. Try commands. Pick up where you left off.</p></div><button onClick={() => setHelpOpen(!helpOpen)} aria-expanded={helpOpen}>{helpOpen ? 'Hide command help' : 'Show command help'}</button></div>
+    <div className="linux-heading"><div><small>YOUR OWN PRACTICE WORKSPACE</small><h1>Linux Lab</h1><p>Create folders. Write files. Try commands. Pick up where you left off.</p></div><button onClick={() => setHelpOpen(!helpOpen)} aria-expanded={helpOpen}>{helpOpen ? 'Hide command help' : 'Show command help'}</button></div>
     {authLoading ? <div className="linux-notice">Checking your student account…</div> : !identity ? <div className="linux-notice"><strong>Sign in to open your saved workspace.</strong><p>Your files belong to your student account.</p><Link to="/login">Sign in →</Link></div> : !ready ? <div className="linux-notice" role="status"><p>{message}</p>{phase === 'error' && <button onClick={openWorkspace}>Retry loading</button>}</div> : <div className={`linux-workspace ${helpOpen ? '' : 'without-help'}`}>
       <section className="linux-terminal-panel" aria-label="Linux learning terminal"><div className="linux-toolbar"><div><strong>Terminal</strong><span>Simulator · saved to your account</span></div><div><button onClick={exportTranscript}>Export</button><button onClick={() => setEntries([])}>Clear screen</button></div></div>
         <div className="linux-terminal linux-sim-output" ref={terminal} role="log" aria-label="Linux command output" tabIndex={0}>{entries.map((entry, index) => <div className="linux-sim-entry" key={index}>{entry.command && <div><span>{entry.prompt}</span> {entry.command}</div>}<pre className={entry.error ? 'linux-sim-error' : ''}>{entry.output}</pre></div>)}</div>
