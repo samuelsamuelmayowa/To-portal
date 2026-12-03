@@ -12,6 +12,8 @@ const LazyBlogPage = React.lazy(() => import("./pages/BlogPage"));
 const LazySplunkOrientation = React.lazy(
   () => import("./pages/SplunkOrientation"),
 );
+const LazyLinuxCourse = React.lazy(() => import("./pages/LinuxCourse"));
+const LazyLinuxQuizReview = React.lazy(() => import("./pages/LinuxQuizReview"));
 const LazyLinuxStudio = React.lazy(
   () => import("./pages/LinuxStudio")
 );
@@ -393,6 +395,7 @@ const router = createBrowserRouter([
           { path: "links", element: lazyPage(LazyLinks) },
           { path: "commands", element: <CourseAccessGate courseId="splunk"><Commands /></CourseAccessGate> },
           { path: "materials", element: lazyPage(LazyMaterials) },
+          { path: "linux", element: <CourseAccessGate courseId="linux">{lazyPage(LazyLinuxCourse)}</CourseAccessGate> },
           { path: "stockside", element: <CourseAccessGate courseId="stock-options">{lazyPage(LazyStockDashboard)}</CourseAccessGate> },
           { path: "result", element: lazyPage(LazyQuizResults) },
           { path: "stockportal", element: lazyPage(LazyStockPortal) },
@@ -468,6 +471,7 @@ const router = createBrowserRouter([
             path: "student-access",
             element: lazyPage(LazyStudentAccess),
           },
+          { path: "linux-quizzes", element: lazyPage(LazyLinuxQuizReview) },
           {
             path: "student-access/overview",
             element: lazyPage(LazyStudentAccessOverview),

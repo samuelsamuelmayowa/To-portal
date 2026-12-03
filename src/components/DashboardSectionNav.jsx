@@ -28,6 +28,7 @@ const stockPages = [
 
 export default function DashboardSectionNav() {
   const { pathname } = useLocation();
+  const isLinux = pathname === "/dashboard/linux";
   const isStock =
     pathname.startsWith("/dashboard/stock") || pathname === "/dashboard/overview";
   const isSplunk = [
@@ -42,11 +43,15 @@ export default function DashboardSectionNav() {
     "/dashboard/commands",
     "/dashboard/dictionary",
   ].includes(pathname);
-  if (!isStock && !isSplunk) return null;
+  if (!isStock && !isSplunk && !isLinux) return null;
 
-  const pages = isStock ? stockPages : splunkPages;
+  const pages = isLinux ? [
+    { label: "My Courses", to: "/dashboard" , end: true },
+    { label: "Learning Portal", to: "/dashboard/linux", end: true },
+    { label: "Linux Lab", to: "/linux-lab" },
+  ] : isStock ? stockPages : splunkPages;
   const SectionIcon = isStock ? LineChart : GraduationCap;
-  const sectionName = isStock ? "Stocks & Options" : "Splunk Bootcamp";
+  const sectionName = isLinux ? "Linux Foundations" : isStock ? "Stocks & Options" : "Splunk Bootcamp";
 
   return (
     <div className="dashboard-section-nav-wrap mx-auto mb-5 w-full max-w-[1500px] px-4 sm:px-6 lg:px-8">

@@ -18,6 +18,7 @@ import {
 
 import stock from "../assets/images/stock.png";
 import splunk from "../assets/images/splunk.png";
+import linux from "../assets/images/linux.png";
 
 /**
  * TAKE ON — a refreshed My Courses interface for T.O. Analytics.
@@ -66,6 +67,14 @@ function getAvailableCourses(courseIds) {
       level: "Advanced",
       action: "Open trading classroom",
       visible: assigned.has("stock-options"),
+    },
+    {
+      id: "linux", to: "/dashboard/linux", image: linux,
+      title: "Linux Foundations", subtitle: "Five-Week Practical Course",
+      category: "Linux & Server Administration", type: "linux", status: "Student access",
+      description: "Your Ubuntu Linux classroom: five weekly teaching decks, 20 guided labs, written quizzes, a student workbook, and a practical server capstone.",
+      lessons: "5 weeks / 20 labs", duration: "5 weeks", level: "Beginner",
+      action: "Open Linux classroom", visible: assigned.has("linux"),
     },
   ].filter((course) => course.visible);
 }
@@ -335,7 +344,7 @@ function CourseCard({ course }) {
         <p className="mt-5 text-xs leading-5 text-slate-500">
           {isNew
             ? "Your admin-assigned Splunk classroom, orientation and study materials."
-            : "Your admin-assigned Stocks & Options learning program."}
+            : course.id === "linux" ? "Your admin-assigned Linux classroom, labs, and weekly quizzes." : "Your admin-assigned Stocks & Options learning program."}
         </p>
 
         <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:items-center">

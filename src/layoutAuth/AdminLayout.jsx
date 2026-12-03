@@ -29,6 +29,7 @@ import {
 import { useStateContext } from "../context/ContextProvider";
 
 const navigationItems = [
+  { name: "Linux Quiz Marking", path: "/ADMIN-DASHBOARD/linux-quizzes", icon: FaGraduationCap },
   {
     name: "Dashboard",
     path: "/ADMIN-DASHBOARD",
@@ -95,6 +96,7 @@ const navigationItems = [
 
 
 const getPageTitle = (pathname) => {
+  if (pathname.includes("/linux-quizzes")) return "Linux Quiz Marking";
   if (pathname.includes("/student-access")) return "Student Access";
   if (pathname.includes("/viewcourses")) return "Courses";
   if (pathname.includes("/allStudents")) return "All Students";
