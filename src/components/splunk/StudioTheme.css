@@ -1,0 +1,137 @@
+/* Campus palette shared with dashboard/materials. Scoped to the lab shell. */
+.splunk-campus{--studio-bg:#f4f7fb;--studio-panel:#fff;--studio-soft:#f7faff;--studio-input:#f8fafc;--studio-text:#0f172a;--studio-muted:#64748b;--studio-line:#e2e8f0;--studio-accent:#0a62d2;--studio-tint:#eff6ff;--studio-link:#1d4ed8;background:var(--studio-bg);color:var(--studio-text);color-scheme:light}
+.splunk-campus[data-theme="dark"]{--studio-bg:#071426;--studio-panel:#102037;--studio-soft:#14283f;--studio-input:#091a2d;--studio-text:#f8fafc;--studio-muted:#94a3b8;--studio-line:#293951;--studio-tint:#1d3857;--studio-link:#7dd3fc;color-scheme:dark}
+.splunk-campus .studio-campus-heading{background:var(--studio-panel);border-color:var(--studio-line);box-shadow:0 1px 3px #0f172a08}
+.splunk-campus .studio-theme-toggle{background:var(--studio-soft);color:var(--studio-link);border-color:var(--studio-line)}
+.splunk-campus input,.splunk-campus select,.splunk-campus textarea{background-color:var(--studio-input);color:var(--studio-text);border-color:var(--studio-line)}
+.splunk-campus input::placeholder,.splunk-campus textarea::placeholder{color:var(--studio-muted)}
+.splunk-campus :focus-visible{outline:2px solid var(--studio-accent);outline-offset:3px}
+.splunk-campus [class~="bg-[#020617]"]{background-color:var(--studio-panel)}
+.splunk-campus [class~="bg-[#020617]/70"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#070e20]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#080e1c]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#080f22]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#0b1120]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#0f172a]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#100d18]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#10172a]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#171321]"]{background-color:var(--studio-panel)}
+.splunk-campus [class~="bg-[#171a20]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#1c1f25]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#211a2b]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#252930]"]{background-color:var(--studio-panel)}
+.splunk-campus [class~="bg-[#2a1a30]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#2d2065]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#333945]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-[#c418ac]"]{background-color:var(--studio-accent)}
+.splunk-campus [class~="bg-[#c418ac]/10"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-black/20"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-black/25"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-black/80"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-fuchsia-400"]{background-color:var(--studio-accent)}
+.splunk-campus [class~="bg-fuchsia-400/10"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-fuchsia-50/50"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-fuchsia-500"]{background-color:var(--studio-accent)}
+.splunk-campus [class~="bg-fuchsia-500/10"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-fuchsia-500/15"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-fuchsia-500/20"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-fuchsia-500/5"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-fuchsia-600"]{background-color:var(--studio-accent)}
+.splunk-campus [class~="bg-fuchsia-600/20"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-slate-800"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-slate-900"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-slate-900/80"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-slate-900/90"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-slate-950"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-slate-950/60"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-violet-500/10"]{background-color:var(--studio-tint)}
+.splunk-campus [class~="bg-white/10"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-white/5"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-white/[0.035]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="bg-white/[0.03]"]{background-color:var(--studio-soft)}
+.splunk-campus [class~="border-[#382c40]"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-[#3a2a43]"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-[#414650]"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-[#49384d]"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-[#493a50]"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-[#6cbfff]"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-[#c418ac]"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-[#c418ac]/35"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-300/30"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-400"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-400/20"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-400/45"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-400/50"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-500"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-500/20"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-500/25"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-500/30"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-500/40"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-fuchsia-500/60"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-slate-700"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-slate-800"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-violet-500/30"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-white/10"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-white/15"]{border-color:var(--studio-line)}
+.splunk-campus [class~="border-white/5"]{border-color:var(--studio-line)}
+.splunk-campus [class~="focus:border-[#6cbfff]"]:focus-visible{border-color:var(--studio-line)}
+.splunk-campus [class~="focus:border-[#c418ac]/80"]:focus-visible{border-color:var(--studio-line)}
+.splunk-campus [class~="focus:border-fuchsia-500"]:focus-visible{border-color:var(--studio-line)}
+.splunk-campus [class~="hover:bg-[#30243a]"]:hover{background-color:var(--studio-soft)}
+.splunk-campus [class~="hover:bg-fuchsia-400/10"]:hover{background-color:var(--studio-tint)}
+.splunk-campus [class~="hover:bg-fuchsia-500"]:hover{background-color:var(--studio-accent)}
+.splunk-campus [class~="hover:bg-fuchsia-500/20"]:hover{background-color:var(--studio-tint)}
+.splunk-campus [class~="hover:bg-fuchsia-600/30"]:hover{background-color:var(--studio-tint)}
+.splunk-campus [class~="hover:bg-slate-800"]:hover{background-color:var(--studio-soft)}
+.splunk-campus [class~="hover:bg-white/10"]:hover{background-color:var(--studio-soft)}
+.splunk-campus [class~="hover:bg-white/5"]:hover{background-color:var(--studio-soft)}
+.splunk-campus [class~="hover:border-[#765071]"]:hover{border-color:var(--studio-line)}
+.splunk-campus [class~="hover:border-fuchsia-300"]:hover{border-color:var(--studio-line)}
+.splunk-campus [class~="hover:border-fuchsia-400"]:hover{border-color:var(--studio-line)}
+.splunk-campus [class~="hover:border-fuchsia-400/40"]:hover{border-color:var(--studio-line)}
+.splunk-campus [class~="hover:border-fuchsia-500"]:hover{border-color:var(--studio-line)}
+.splunk-campus [class~="hover:text-fuchsia-100"]:hover{color:var(--studio-link)}
+.splunk-campus [class~="hover:text-fuchsia-500"]:hover{color:var(--studio-link)}
+.splunk-campus [class~="hover:text-fuchsia-700"]:hover{color:var(--studio-link)}
+.splunk-campus [class~="hover:text-white"]:hover{color:var(--studio-text)}
+.splunk-campus [class~="placeholder:text-slate-400"]{color:var(--studio-muted)}
+.splunk-campus [class~="placeholder:text-slate-500"]{color:var(--studio-muted)}
+.splunk-campus [class~="text-[#8dcbff]"]{color:var(--studio-link)}
+.splunk-campus [class~="text-cyan-100"]{color:var(--studio-link)}
+.splunk-campus [class~="text-cyan-200"]{color:var(--studio-link)}
+.splunk-campus [class~="text-cyan-300"]{color:var(--studio-link)}
+.splunk-campus [class~="text-cyan-400"]{color:var(--studio-link)}
+.splunk-campus [class~="text-cyan-600"]{color:var(--studio-link)}
+.splunk-campus [class~="text-cyan-700"]{color:var(--studio-link)}
+.splunk-campus [class~="text-cyan-800"]{color:var(--studio-link)}
+.splunk-campus [class~="text-fuchsia-100"]{color:var(--studio-link)}
+.splunk-campus [class~="text-fuchsia-100/80"]{color:var(--studio-link)}
+.splunk-campus [class~="text-fuchsia-200"]{color:var(--studio-link)}
+.splunk-campus [class~="text-fuchsia-300"]{color:var(--studio-link)}
+.splunk-campus [class~="text-fuchsia-400"]{color:var(--studio-link)}
+.splunk-campus [class~="text-fuchsia-500"]{color:var(--studio-link)}
+.splunk-campus [class~="text-fuchsia-600"]{color:var(--studio-link)}
+.splunk-campus [class~="text-fuchsia-700"]{color:var(--studio-link)}
+.splunk-campus [class~="text-sky-100"]{color:var(--studio-link)}
+.splunk-campus [class~="text-sky-300"]{color:var(--studio-link)}
+.splunk-campus [class~="text-sky-600"]{color:var(--studio-link)}
+.splunk-campus [class~="text-slate-100"]{color:var(--studio-text)}
+.splunk-campus [class~="text-slate-200"]{color:var(--studio-text)}
+.splunk-campus [class~="text-slate-300"]{color:var(--studio-text)}
+.splunk-campus [class~="text-slate-400"]{color:var(--studio-muted)}
+.splunk-campus [class~="text-slate-500"]{color:var(--studio-muted)}
+.splunk-campus [class~="text-slate-600"]{color:var(--studio-muted)}
+.splunk-campus [class~="text-violet-300"]{color:var(--studio-link)}
+.splunk-campus [class~="text-violet-600"]{color:var(--studio-link)}
+.splunk-campus [class~="text-white"]{color:var(--studio-text)}
+
+/* Primary actions keep white labels in either theme. */
+.splunk-campus [class~="bg-[#c418ac]"],.splunk-campus [class~="bg-fuchsia-600"]{background-color:var(--studio-accent);color:white}
+.splunk-campus [aria-current="page"]{background:var(--studio-tint);border-color:var(--studio-accent);color:var(--studio-link);font-weight:700}
+.splunk-campus [class~="bg-[#171321]"]{border-radius:24px;box-shadow:0 1px 3px #0f172a08}
+.splunk-campus [class~="shadow-[#c418ac]/15"]{--tw-shadow-color:transparent}
+.splunk-campus [class~="text-emerald-300"]{color:#047857}.splunk-campus [class~="text-amber-200"]{color:#92400e}.splunk-campus [class~="text-red-300"]{color:#b91c1c}
+.splunk-campus[data-theme="dark"] [class~="text-emerald-300"]{color:#6ee7b7}.splunk-campus[data-theme="dark"] [class~="text-amber-200"]{color:#fde68a}.splunk-campus[data-theme="dark"] [class~="text-red-300"]{color:#fca5a5}
+
+.splunk-campus [class~="text-white"][class~="bg-blue-600"],.splunk-campus [class~="text-white"][class~="bg-cyan-600"],.splunk-campus [class~="text-white"][class~="bg-emerald-600"],.splunk-campus [class~="text-white"][class~="bg-red-600"]{color:#fff}
+.splunk-campus [class~="ring-[#c418ac]"],.splunk-campus [class~="ring-[#c418ac]/30"],.splunk-campus [class~="focus:ring-[#c418ac]/30"]:focus{--tw-ring-color:var(--studio-accent)}

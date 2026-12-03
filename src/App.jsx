@@ -21,6 +21,7 @@ import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import RouteSeo from "./components/RouteSeo";
 
 import HomeLayout from "./layoutAuth/HomeLayout";
+import NavBar from "./components/NavBar";
 const LazyAuthLayout = React.lazy(() => import("./layoutAuth/AuthLayout"));
 import Loader from "./components/Loader";
 import { AnimatePresence } from "framer-motion";
@@ -348,9 +349,16 @@ const router = createBrowserRouter([
         element: lazyPage(LazySplunkStudio),
       },
       {
-  path: "/linux-lab",
-  element: lazyPage(LazyLinuxStudio),
-},
+        path: "/linux-lab",
+        element: (
+          <>
+            <NavBar />
+            <div className="pt-16 sm:pt-[72px]">
+              {lazyPage(LazyLinuxStudio)}
+            </div>
+          </>
+        ),
+      },
       { path: "/splunk-studio", element: <CourseAccessGate courseId="splunk">{lazyPage(LazySplunkStudio)}</CourseAccessGate> },
       {
         path: "/createNewPassword",
