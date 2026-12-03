@@ -21,6 +21,7 @@ const LazyLinuxStudio = React.lazy(
 // import AdminLoginForm from "./pages/AdminLoginForm";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import RouteSeo from "./components/RouteSeo";
+import RouteLoadError from "./components/RouteLoadError";
 
 import HomeLayout from "./layoutAuth/HomeLayout";
 import NavBar from "./components/NavBar";
@@ -121,6 +122,7 @@ function AppRouteLayout() {
 const router = createBrowserRouter([
   {
     element: <AppRouteLayout />,
+    errorElement: <RouteLoadError />,
     children: [
       { path: "/mobile-entry", element: lazyPage(LazyMobileEntry) },
       {
