@@ -10,3 +10,11 @@
 @media(max-width:1050px){.linux-sim-input label{width:100%}}@media(max-width:780px){.linux-workspace:has(.linux-sim-editor)>.linux-command-help{grid-row:4}.linux-workspace:has(.linux-sim-editor)>.linux-sim-editor{grid-row:2}.linux-workspace:has(.linux-sim-editor)>.linux-saved-files{grid-row:3}}
 
 .linux-heading{padding:26px;border:1px solid var(--ll-border);border-radius:24px;background:linear-gradient(120deg,#1e3a8a,#0369a1);color:white}.linux-heading small,.linux-heading p{color:#dbeafe}.linux-heading>button{color:var(--ll-text)}.linux-terminal-live{height:520px;min-width:0}.linux-terminal-panel .linux-toolbar{color:var(--ll-text)}
+
+/* Live terminal command reference uses the existing lab panels and palette. */
+.linux-live-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px;color:var(--ll-text)}
+.linux-live-actions button{font-size:11px}
+.linux-live-help{max-height:790px}.linux-command-search{width:100%;min-width:0;border:1px solid var(--ll-border);border-radius:7px;padding:9px 10px;background:var(--ll-bg);color:var(--ll-text);font:inherit;font-size:12px}
+.linux-reference-groups{display:grid;gap:24px}.linux-reference-group h3{margin:0;font-size:13px;font-weight:600}.linux-reference-group>p{font-size:11px;margin:7px 0 14px}.linux-reference-command{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;padding:10px;border:1px solid var(--ll-border);border-radius:7px;background:var(--ll-bg)}
+.linux-reference-actions{display:flex;gap:7px;margin-top:8px}.linux-reference-actions button{width:auto;padding:4px 10px;font-size:10px}.linux-command-restricted{display:inline-block;border:1px solid var(--ll-border);color:var(--ll-accent);border-radius:99px;font-size:10px;padding:3px 8px;margin-bottom:12px}.linux-help-message{padding:9px;border:1px solid var(--ll-border);border-radius:7px;color:var(--ll-accent)!important}
+@media(max-width:780px){.linux-live-help{max-height:650px}.linux-live-actions{justify-content:flex-start}.linux-heading:has(.linux-live-actions){flex-wrap:wrap}.linux-live-actions button{font-size:11px}}
