@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -78,25 +77,6 @@ const approach = [
 export default function AboutPage() {
   return (
     <main className="overflow-hidden bg-white text-slate-950">
-      <Helmet>
-        <title>About T.O Analytics | Tech Training & Software Solutions</title>
-        <meta
-          name="description"
-          content="Discover T.O Analytics: practical Splunk, cybersecurity, Linux and cloud training, career-focused mentorship, and professional website, app and software development services."
-        />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://www.to-analytics.com/about" />
-        <meta
-          property="og:title"
-          content="About T.O Analytics | Practical Learning & Digital Solutions"
-        />
-        <meta
-          property="og:description"
-          content="Learn about our mission, hands-on technology training, and digital product development services."
-        />
-        <meta property="og:url" content="https://www.to-analytics.com/about" />
-        <meta property="og:type" content="website" />
-      </Helmet>
 
       {/* ========================= ABOUT HERO ========================= */}
       <section className="relative overflow-hidden px-6 pb-24 pt-32 md:px-16 lg:px-24 lg:pb-32">

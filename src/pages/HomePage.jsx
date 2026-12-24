@@ -1,8 +1,8 @@
+import './HomePage.css';
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ShieldCheck, Activity, Terminal, Building2, ArrowUpRight, GraduationCap } from "lucide-react";
+import { ShieldCheck, Activity, Terminal, Building2, ArrowUpRight, GraduationCap, Smartphone } from "lucide-react";
 import COURSES from "../coursesAPI/api";
 import LandingIMG from "../assets/images/landingIMG.png";
 import WebDev from "../assets/images/workplace-full (1).jpeg";
@@ -79,8 +79,8 @@ const cohortSuccessStories = [
     description:
       "A cohort member secured a six-figure role in vulnerability management—a significant step forward in cybersecurity.",
     Icon: ShieldCheck,
-    tone: "from-blue-600 to-cyan-500",
-    iconBackground: "bg-blue-50 text-blue-700",
+    tone: "from-violet-600 to-fuchsia-700",
+    iconBackground: "bg-violet-50 text-violet-700",
   },
   {
     role: "Site Observability",
@@ -89,8 +89,8 @@ const cohortSuccessStories = [
     description:
       "A cohort member landed a site observability role with compensation approaching $200,000.",
     Icon: Activity,
-    tone: "from-cyan-500 to-teal-500",
-    iconBackground: "bg-cyan-50 text-cyan-700",
+    tone: "from-fuchsia-600 to-purple-500",
+    iconBackground: "bg-fuchsia-50 text-fuchsia-700",
   },
   {
     role: "Splunk-Related Opportunity",
@@ -99,7 +99,7 @@ const cohortSuccessStories = [
     description:
       "A cohort member secured a role where Splunk skills helped open the door, earning $90,000.",
     Icon: Terminal,
-    tone: "from-indigo-600 to-blue-500",
+    tone: "from-indigo-600 to-purple-500",
     iconBackground: "bg-indigo-50 text-indigo-700",
   },
   {
@@ -109,7 +109,7 @@ const cohortSuccessStories = [
     description:
       "A cohort member landed a Splunk Engineer  role , earning $135,000.",
     Icon: Building2,
-    tone: "from-violet-600 to-indigo-500",
+    tone: "from-violet-600 to-fuchsia-700",
     iconBackground: "bg-violet-50 text-violet-700",
   },
 ];
@@ -232,15 +232,15 @@ function RotatingSimulatorPopup() {
             if (event.key === "Escape") dismissPopup();
           }}
         >
-          <div className="relative max-h-[45dvh] overflow-y-auto rounded-2xl border border-cyan-400/20 bg-slate-950 p-3 text-white shadow-xl shadow-blue-950/30 sm:max-h-none sm:overflow-hidden sm:rounded-[2rem] sm:p-6 sm:shadow-2xl">
-            <div className="pointer-events-none absolute -right-12 -top-12 hidden h-40 w-40 rounded-full bg-cyan-400/20 blur-[65px] sm:block" />
-            <div className="pointer-events-none absolute -bottom-16 -left-12 hidden h-44 w-44 rounded-full bg-blue-600/20 blur-[70px] sm:block" />
+          <div className="relative max-h-[45dvh] overflow-y-auto rounded-2xl border border-fuchsia-400/20 bg-slate-950 p-3 text-white shadow-xl shadow-violet-950/30 sm:max-h-none sm:overflow-hidden sm:rounded-[2rem] sm:p-6 sm:shadow-2xl">
+            <div className="pointer-events-none absolute -right-12 -top-12 hidden h-40 w-40 rounded-full bg-fuchsia-400/20 blur-[65px] sm:block" />
+            <div className="pointer-events-none absolute -bottom-16 -left-12 hidden h-44 w-44 rounded-full bg-violet-600/20 blur-[70px] sm:block" />
 
             <button
               type="button"
               onClick={dismissPopup}
               aria-label="Dismiss simulator announcements"
-              className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:right-4 sm:top-4"
+              className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xl font-bold text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300 sm:right-4 sm:top-4"
             >
               ×
             </button>
@@ -248,7 +248,7 @@ function RotatingSimulatorPopup() {
             <div className="relative z-0">
               <div className="mb-2 flex items-center gap-2 pr-10 sm:mb-4">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 sm:h-2.5 sm:w-2.5" />
-                <span className="text-[10px] font-black uppercase tracking-[0.12em] text-cyan-200 sm:text-[11px] sm:tracking-[0.2em]">
+                <span className="text-[10px] font-black uppercase tracking-[0.12em] text-fuchsia-200 sm:text-[11px] sm:tracking-[0.2em]">
                   Simulator spotlight · Beta 1
                 </span>
               </div>
@@ -262,8 +262,8 @@ function RotatingSimulatorPopup() {
                   transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeInOut" }}
                 >
                   <div className="flex items-center gap-3 sm:block">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-300/20 bg-cyan-300/10 text-cyan-200 sm:mb-3 sm:h-10 sm:w-10 sm:rounded-xl">
-                      {/* <AnnouncementIcon size={20} aria-hidden="true" /> */}
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-fuchsia-300/20 bg-fuchsia-300/10 text-fuchsia-200 sm:mb-3 sm:h-10 sm:w-10 sm:rounded-xl">
+                      <AnnouncementIcon size={20} aria-hidden="true" />
                     </div>
                     <h2 className="min-w-0 pr-2 text-[15px] font-black leading-5 sm:pr-8 sm:text-[27px] sm:leading-tight">
                       {announcement.title}
@@ -287,7 +287,7 @@ function RotatingSimulatorPopup() {
                   <Link
                     to={announcement.href}
                     onClick={dismissPopup}
-                    className="mt-3 flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:mt-5 sm:rounded-xl sm:px-5 sm:py-3.5 sm:text-sm"
+                    className="mt-3 flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-700 px-4 py-2.5 text-xs font-black text-white shadow-lg transition hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:mt-5 sm:rounded-xl sm:px-5 sm:py-3.5 sm:text-sm"
                   >
                     {announcement.cta}
                     <ArrowUpRight size={16} className="ml-2 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
@@ -304,10 +304,10 @@ function RotatingSimulatorPopup() {
                       onClick={() => setActiveIndex(index)}
                       aria-label={`Show ${item.id === "splunk" ? "Splunk" : "Trading"} announcement`}
                       aria-pressed={activeIndex === index}
-                      className="flex h-6 w-8 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:h-5 sm:w-auto"
+                      className="flex h-6 w-8 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-300 sm:h-5 sm:w-auto"
                     >
                       <span className={`h-2 rounded-full transition-all duration-300 ${
-                        activeIndex === index ? "w-6 bg-cyan-300" : "w-2 bg-white/30"
+                        activeIndex === index ? "w-6 bg-fuchsia-300" : "w-2 bg-white/30"
                       }`} />
                     </button>
                   ))}
@@ -325,47 +325,38 @@ function RotatingSimulatorPopup() {
 }
 
 const HomePage = () => {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial="hidden"
+      initial={reduceMotion ? false : "hidden"}
       animate="visible"
       exit="hidden"
-      className="overflow-hidden bg-white text-slate-950"
+      className="analytics-home overflow-hidden bg-white text-slate-950"
     >
-      <Helmet>
-        <title>T.O Analytics | Practical Tech Training & Software Solutions</title>
-        <meta
-          name="description"
-          content="Build practical skills with hands-on Splunk, cybersecurity, Linux, data and stock trading education from T.O Analytics. Explore training, mentorship and software services."
-        />
-        <meta name="robots" content="index, follow" />
-      </Helmet>
 
       {/* Rotating bottom-right popup for Splunk and Trading Simulator */}
       <RotatingSimulatorPopup />
 
       {/* ========================= HERO SECTION ========================= */}
-      <section className="relative min-h-screen overflow-hidden bg-white px-4 pb-16 pt-24 sm:px-6 sm:pb-20 sm:pt-32 md:px-16 lg:px-24">
-        <div className="absolute left-[-120px] top-[-120px] h-[320px] w-[320px] rounded-full bg-BLUE opacity-10 blur-[90px]" />
-        <div className="absolute bottom-[-160px] right-[-120px] h-[380px] w-[380px] rounded-full bg-sky-400 opacity-20 blur-[110px]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <section className="analytics-hero relative overflow-hidden px-5 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28 lg:px-12">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-9 lg:grid-cols-[1.13fr_1fr] lg:gap-14">
           <motion.div variants={staggerContainer}>
             <motion.div
               variants={fadeUp}
               custom={0}
               className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 shadow-sm sm:px-4"
             >
-              <span className="h-2 w-2 rounded-full bg-BLUE" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-BLUE sm:text-sm sm:tracking-[0.2em]">
+              <span className="h-2 w-2 rounded-full bg-violet-700" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-violet-800 sm:text-sm sm:tracking-[0.2em]">
                 Tech Training + Software Solutions
               </span>
             </motion.div>
             <motion.h1
               variants={fadeUp}
               custom={0.1}
-              className="max-w-3xl text-4xl font-black leading-[1.1] tracking-tight text-slate-950 sm:text-5xl sm:leading-[1.05] md:text-6xl xl:text-7xl"
+              className="analytics-title max-w-3xl font-black"
             >
-              Launch Your Tech Career & Build Digital Products That Stand Out.
+              Launch Your Tech Career & <span>Build Digital Products That Stand Out.</span>
             </motion.h1>
             <motion.p
               variants={fadeUp}
@@ -379,68 +370,70 @@ const HomePage = () => {
             <motion.div
               variants={fadeUp}
               custom={0.3}
-              className="mt-9 flex flex-col gap-4 sm:flex-row"
+              className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row"
             >
-             
-              <Link to="/courses">
-                <button className="w-full rounded-2xl border-2 border-BLUE bg-white px-8 py-4 text-base font-bold text-BLUE transition duration-300 hover:-translate-y-1 hover:bg-BLUE hover:text-white sm:w-auto">
-                  Explore Courses
-                </button>
+              <Link to="/courses" className="analytics-button">
+                Explore Courses
+                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
-            </motion.div>
-            <motion.div
-              variants={fadeUp}
-              custom={0.4}
-              className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4"
-            >
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4"
-                >
-                  <h3 className="text-xl font-black text-BLUE sm:text-2xl">
-                    {stat.value}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-slate-500">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+              <a
+                href="https://apps.apple.com/us/app/toanalytics/id6816418842"
+                className="analytics-button analytics-button--store"
+              >
+                <Smartphone size={18} aria-hidden="true" />
+                Download on the App Store
+              </a>
             </motion.div>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, scale: 0.85, rotate: -3 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.9, ease: "easeOut" }}
             className="relative"
           >
-            <div className="absolute inset-0 rotate-6 rounded-[3rem] bg-BLUE opacity-10" />
-            <div className="relative rounded-[3rem] border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-200">
+            <div className="analytics-image-halo absolute inset-0" />
+            <div className="analytics-image-frame relative p-3 sm:p-4">
               <img
                 src={LandingIMG}
                 alt="T.O Analytics learning platform"
-                className="w-full rounded-[2.3rem] object-cover"
+                className="analytics-hero-image w-full object-cover"
               />
-              <div className="absolute -bottom-6 left-6 right-6 rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-xl backdrop-blur-xl">
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-BLUE">
+              <div className="analytics-career-panel relative mx-2 -mt-8 p-4 sm:mx-4 sm:p-5">
+                <p className="text-sm font-bold uppercase tracking-[0.18em] text-violet-800">
                   Career Path
                 </p>
                 <h3 className="mt-1 text-xl font-black text-slate-950">
                   From Beginner to Job-Ready
                 </h3>
                 <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full w-[78%] rounded-full bg-BLUE" />
+                  <div className="h-full w-[78%] rounded-full bg-violet-700" />
                 </div>
               </div>
             </div>
           </motion.div>
         </div>
+        <motion.div
+          variants={fadeUp}
+          custom={0.4}
+          className="analytics-stats relative mx-auto mt-10 grid max-w-7xl grid-cols-2 sm:grid-cols-4"
+        >
+          {stats.map((stat) => (
+            <div key={stat.label} className="analytics-stat p-4 sm:p-6">
+              <p className="text-xl font-black text-violet-800 sm:text-2xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-xs font-semibold text-slate-500">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </motion.div>
       </section>
       {/* ========================= BENEFITS SECTION ========================= */}
-      <section className="bg-slate-950 px-4 py-14 text-white sm:px-6 sm:py-16 md:px-16 lg:px-24">
+      <section className="analytics-dark px-5 py-16 text-white sm:px-6 sm:py-16 md:px-16 lg:px-24">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center">
           <motion.div variants={fadeUp}>
-            <p className="text-sm font-bold uppercase tracking-[0.3em] text-sky-300">
+            <p className="text-sm font-bold uppercase tracking-[0.3em] text-fuchsia-200">
               Why T.O Analytics?
             </p>
             <h2 className="mt-4 max-w-xl text-2xl font-black leading-tight sm:text-3xl md:text-5xl">
@@ -456,9 +449,9 @@ const HomePage = () => {
                 key={item}
                 variants={fadeUp}
                 custom={index * 0.05}
-                className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl"
+                className="analytics-benefit rounded-2xl border border-white/15 bg-white/5 p-5"
               >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-BLUE">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-violet-800">
                   ✓
                 </div>
                 <p className="font-bold leading-7">{item}</p>
@@ -471,7 +464,7 @@ const HomePage = () => {
       {/* <section className="relative bg-slate-50 px-6 py-24 md:px-16 lg:px-24">
         <div className="mx-auto max-w-7xl">
           <motion.div variants={fadeUp} className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-black uppercase tracking-[0.3em] text-BLUE">
+            <p className="text-sm font-black uppercase tracking-[0.3em] text-violet-800">
               Software Services
             </p>
             <h2 className="mt-4 text-4xl font-black tracking-tight md:text-5xl">
@@ -491,16 +484,16 @@ const HomePage = () => {
                 key={service.title}
                 variants={fadeUp}
                 custom={index * 0.08}
-                className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-slate-200"
+                className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-violet-200"
               >
-                <div className="relative h-56 overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden">
                   <img
                     src={service.image}
                     alt={service.title}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent" />
-                  <span className="absolute left-5 top-5 rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-BLUE">
+                  <span className="absolute left-5 top-5 rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-violet-800">
                     {service.label}
                   </span>
                 </div>
@@ -513,7 +506,7 @@ const HomePage = () => {
                   </p>
                   <Link
                     to="/contact"
-                    className="mt-6 inline-flex items-center font-black text-BLUE"
+                    className="mt-6 inline-flex items-center font-black text-violet-800"
                   >
                     Start a project
                     <span className="ml-2 transition group-hover:translate-x-1">
@@ -527,11 +520,11 @@ const HomePage = () => {
         </div>
       </section> */}
       {/* ========================= FEATURED COURSES ========================= */}
-      <section className="bg-white px-4 py-16 sm:px-6 sm:py-24 md:px-16 lg:px-24">
+      <section className="bg-white px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <motion.div variants={fadeUp}>
-              <p className="text-sm font-black uppercase tracking-[0.3em] text-BLUE">
+              <p className="text-sm font-black uppercase tracking-[0.3em] text-violet-800">
                 Popular Courses
               </p>
               <h2 className="mt-4 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
@@ -539,16 +532,12 @@ const HomePage = () => {
               </h2>
             </motion.div>
             <motion.div variants={fadeUp}>
-              <Link to="/courses">
-                <button className="rounded-2xl bg-slate-950 px-7 py-4 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-BLUE">
-                  View All Courses
-                </button>
-              </Link>
+              <Link to="/courses" className="analytics-button">View All Courses <ArrowUpRight size={18} aria-hidden="true" /></Link>
             </motion.div>
           </div>
           <motion.div
             variants={staggerContainer}
-            className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3"
+            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
             {COURSES.slice(0, 6).map((course, index) => (
               <motion.div
@@ -556,16 +545,17 @@ const HomePage = () => {
                 variants={fadeUp}
                 custom={index * 0.06}
               >
-                <Link to={`/courses/${course.courseName.toLowerCase()}`}>
-                  <div className="group h-full overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-slate-200">
-                    <div className="relative h-56 overflow-hidden">
+                <Link className="analytics-course-link block h-full" to={`/courses/${course.courseName.toLowerCase()}`}>
+                  <div className="analytics-card group h-full overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-200">
+                    <div className="relative aspect-[16/9] overflow-hidden">
                       <img
                         src={course.image}
                         alt={course.courseName}
+                        loading="lazy"
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" />
-                      <p className="absolute bottom-5 left-5 rounded-full bg-white px-4 py-2 text-sm font-black text-BLUE">
+                      <p className="absolute bottom-5 left-5 rounded-full bg-white px-4 py-2 text-sm font-black text-violet-800">
                         ${course.price}
                       </p>
                     </div>
@@ -573,7 +563,7 @@ const HomePage = () => {
                       <h3 className="text-2xl font-black text-slate-950">
                         {course.courseName}
                       </h3>
-                      <p className="mt-2 font-bold text-BLUE">
+                      <p className="mt-2 font-bold text-violet-800">
                         {course.intro}
                       </p>
                       <p className="mt-3 line-clamp-3 text-sm font-medium leading-7 text-slate-600">
@@ -583,7 +573,7 @@ const HomePage = () => {
                         <span className="text-sm font-bold text-slate-500">
                           Learn more
                         </span>
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-BLUE text-white transition group-hover:translate-x-1">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-700 text-white transition group-hover:translate-x-1">
                           →
                         </span>
                       </div>
@@ -598,19 +588,19 @@ const HomePage = () => {
       {/* ========================= 2025–2026 COHORT SUCCESS STORIES ========================= */}
       <section
         aria-labelledby="cohort-success-heading"
-        className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50 px-4 py-16 sm:px-6 sm:py-24 md:px-16 lg:px-24"
+        className="relative overflow-hidden analytics-cohort px-4 py-16 sm:px-6 sm:py-24 md:px-16 lg:px-24"
       >
-        <div className="pointer-events-none absolute -right-20 top-12 h-80 w-80 rounded-full bg-sky-200/40 blur-[110px]" />
-        <div className="pointer-events-none absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-blue-200/30 blur-[110px]" />
+        <div className="pointer-events-none absolute -right-20 top-12 h-80 w-80 rounded-full bg-fuchsia-200/40 blur-[110px]" />
+        <div className="pointer-events-none absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-violet-200/30 blur-[110px]" />
         <div className="relative mx-auto max-w-7xl">
           <motion.div
             variants={fadeUp}
-            initial="hidden"
+            initial={reduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             className="mx-auto max-w-4xl text-center"
           >
-            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-2 text-[10px] font-black uppercase tracking-[0.06em] text-BLUE sm:px-5 sm:text-xs sm:tracking-[0.17em]">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-violet-100 bg-violet-50 px-3 py-2 text-[10px] font-black uppercase tracking-[0.06em] text-violet-800 sm:px-5 sm:text-xs sm:tracking-[0.17em]">
               <GraduationCap size={17} aria-hidden="true" />
               T.O Analytics | 2025–2026 Cohort Success Stories
             </span>
@@ -634,11 +624,11 @@ const HomePage = () => {
                 <motion.article
                   key={story.role}
                   variants={fadeUp}
-                  initial="hidden"
+                  initial={reduceMotion ? false : "hidden"}
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.15 }}
                   custom={index * 0.05}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-900/10 sm:p-9"
+                  className="analytics-card group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-900/10 sm:p-9"
                 >
                   <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${story.tone}`} />
                   <div className="flex items-start justify-between gap-4">
@@ -652,7 +642,7 @@ const HomePage = () => {
                   <p className="mt-8 text-sm font-bold uppercase tracking-[0.13em] text-slate-500">
                     Reported compensation
                   </p>
-                  <p className="mt-1 text-3xl font-black tracking-tight text-BLUE sm:text-5xl">
+                  <p className="mt-1 text-3xl font-black tracking-tight text-violet-800 sm:text-5xl">
                     {story.salary}
                   </p>
                   <h3 className="mt-6 text-2xl font-black leading-snug text-slate-950">
@@ -671,15 +661,15 @@ const HomePage = () => {
 
           <motion.div
             variants={fadeUp}
-            initial="hidden"
+            initial={reduceMotion ? false : "hidden"}
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="relative mt-12 overflow-hidden rounded-[2.5rem] bg-slate-950 px-7 py-11 text-white shadow-2xl shadow-slate-200 sm:px-10 lg:px-14"
+            className="relative mt-12 overflow-hidden rounded-[2rem] analytics-dark px-7 py-11 text-white shadow-2xl shadow-slate-200 sm:px-10 lg:px-14"
           >
-            <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-blue-500/20 blur-[75px]" />
+            <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-violet-500/20 blur-[75px]" />
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-sky-300">
+                <p className="text-xs font-black uppercase tracking-[0.22em] text-fuchsia-200">
                   A milestone worth celebrating
                 </p>
                 <h3 className="mt-3 text-3xl font-black leading-tight md:text-4xl">
@@ -693,7 +683,7 @@ const HomePage = () => {
               </div>
               <Link
                 to="/courses"
-                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-2xl bg-white px-7 py-4 text-sm font-black text-BLUE transition duration-300 hover:-translate-y-1 hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-950"
+                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-2xl bg-white px-7 py-4 text-sm font-black text-violet-800 transition duration-300 hover:-translate-y-1 hover:bg-fuchsia-50 focus:outline-none focus:ring-2 focus:ring-fuchsia-300 focus:ring-offset-2 focus:ring-offset-slate-950"
               >
                 Explore Our Courses
                 <ArrowUpRight size={19} aria-hidden="true" />

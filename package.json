@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "port": "3000",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-seo.mjs",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@cyntler/react-doc-viewer": "^1.17.1",

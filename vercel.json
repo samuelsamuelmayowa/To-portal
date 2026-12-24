@@ -17,8 +17,84 @@
       "destination": "https://to-backendapi-v1-kctb.onrender.com/api/:path*"
     },
     {
+      "source": "/courses",
+      "destination": "/courses/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/career",
+      "destination": "/career/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/mentorship",
+      "destination": "/mentorship/index.html"
+    },
+    {
+      "source": "/splunk-orientation",
+      "destination": "/splunk-orientation/index.html"
+    },
+    {
+      "source": "/toskillab",
+      "destination": "/toskillab/index.html"
+    },
+    {
+      "source": "/toskillab/lab",
+      "destination": "/toskillab/lab/index.html"
+    },
+    {
+      "source": "/lab",
+      "destination": "/lab/index.html"
+    },
+    {
+      "source": "/trading-simulator",
+      "destination": "/trading-simulator/index.html"
+    },
+    {
+      "source": "/sessions",
+      "destination": "/sessions/index.html"
+    },
+    {
+      "source": "/liveCourses",
+      "destination": "/liveCourses/index.html"
+    },
+    {
+      "source": "/courses/splunk",
+      "destination": "/courses/splunk/index.html"
+    },
+    {
+      "source": "/courses/linux",
+      "destination": "/courses/linux/index.html"
+    },
+    {
+      "source": "/courses/stock & options",
+      "destination": "/courses/stock & options/index.html"
+    },
+    {
+      "source": "/courses/data",
+      "destination": "/courses/data/index.html"
+    },
+    {
+      "source": "/courses/educational consulting",
+      "destination": "/courses/educational consulting/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": "/app.html"
     }
   ],
   "headers": [

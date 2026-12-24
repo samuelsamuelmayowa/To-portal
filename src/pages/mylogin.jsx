@@ -121,12 +121,12 @@ const MyLogin = () => {
               className={`group flex h-14 items-center gap-3.5 rounded-xl border px-4 transition focus-within:bg-white focus-within:shadow-[0_8px_24px_-14px_rgba(45,32,101,0.45)] ${
                 errors.email
                   ? "border-rose-400 bg-rose-50"
-                  : "border-slate-200 bg-slate-50 focus-within:border-indigo-700"
+                  : "border-violet-100 bg-violet-50/50 focus-within:border-violet-700"
               }`}
             >
               <FaEnvelope
                 aria-hidden="true"
-                className={`shrink-0 ${errors.email ? "text-rose-400" : "text-slate-400 group-focus-within:text-indigo-800"}`}
+                className={`shrink-0 ${errors.email ? "text-rose-400" : "text-slate-400 group-focus-within:text-violet-800"}`}
               />
               <input
                 {...register("email")}
@@ -156,12 +156,12 @@ const MyLogin = () => {
               className={`group flex h-14 items-center gap-3.5 rounded-xl border px-4 transition focus-within:bg-white focus-within:shadow-[0_8px_24px_-14px_rgba(45,32,101,0.45)] ${
                 errors.password
                   ? "border-rose-400 bg-rose-50"
-                  : "border-slate-200 bg-slate-50 focus-within:border-indigo-700"
+                  : "border-violet-100 bg-violet-50/50 focus-within:border-violet-700"
               }`}
             >
               <FaLock
                 aria-hidden="true"
-                className={`shrink-0 ${errors.password ? "text-rose-400" : "text-slate-400 group-focus-within:text-indigo-800"}`}
+                className={`shrink-0 ${errors.password ? "text-rose-400" : "text-slate-400 group-focus-within:text-violet-800"}`}
               />
               <input
                 {...register("password")}
@@ -176,7 +176,7 @@ const MyLogin = () => {
                 type="button"
                 onClick={() => setShowPassword((visible) => !visible)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="shrink-0 rounded-md p-1 text-slate-400 transition hover:text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700"
+                className="shrink-0 rounded-md p-1 text-slate-400 transition hover:text-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700"
               >
                 {showPassword ? <FaEyeSlash aria-hidden="true" /> : <FaEye aria-hidden="true" />}
               </button>
@@ -191,7 +191,7 @@ const MyLogin = () => {
           <div className="flex items-center justify-end">
             <Link
               to="/forgotPassword"
-              className="text-sm font-bold text-indigo-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"
+              className="text-sm font-bold text-violet-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
             >
               Forgot password?
             </Link>
@@ -200,7 +200,7 @@ const MyLogin = () => {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="group flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-BLUE px-5 text-sm font-extrabold text-white shadow-lg shadow-indigo-950/15 transition hover:-translate-y-0.5 hover:bg-[#21164f] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+            className="group flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#6023bb] to-[#a41984] px-5 text-sm font-extrabold text-white shadow-lg shadow-violet-950/15 transition enabled:hover:brightness-110 enabled:hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -228,7 +228,7 @@ const MyLogin = () => {
           type="button"
           onClick={loginWithGoogle}
           disabled={loading || googleLoading}
-          className="flex h-14 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-800 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-14 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-800 transition hover:border-violet-200 hover:bg-violet-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {googleLoading ? (
             <>
@@ -247,7 +247,7 @@ const MyLogin = () => {
           New to T.O Analytics?{" "}
           <Link
             to="/createAccount"
-            className="font-extrabold text-indigo-800 underline decoration-indigo-300 underline-offset-4 hover:decoration-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"
+            className="font-extrabold text-violet-800 underline decoration-violet-300 underline-offset-4 hover:decoration-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
           >
             Create an account
           </Link>

@@ -77,12 +77,12 @@ const CreateAccountForm = () => {
               className={`group flex h-14 items-center gap-3.5 rounded-xl border px-4 transition focus-within:bg-white focus-within:shadow-[0_8px_24px_-14px_rgba(45,32,101,0.45)] ${
                 errors.name
                   ? "border-rose-400 bg-rose-50"
-                  : "border-slate-200 bg-slate-50 focus-within:border-indigo-700"
+                  : "border-violet-100 bg-violet-50/50 focus-within:border-violet-700"
               }`}
             >
               <FaUser
                 aria-hidden="true"
-                className={`shrink-0 ${errors.name ? "text-rose-400" : "text-slate-400 group-focus-within:text-indigo-800"}`}
+                className={`shrink-0 ${errors.name ? "text-rose-400" : "text-slate-400 group-focus-within:text-violet-800"}`}
               />
               <input
                 {...register("name")}
@@ -112,12 +112,12 @@ const CreateAccountForm = () => {
               className={`group flex h-14 items-center gap-3.5 rounded-xl border px-4 transition focus-within:bg-white focus-within:shadow-[0_8px_24px_-14px_rgba(45,32,101,0.45)] ${
                 errors.email
                   ? "border-rose-400 bg-rose-50"
-                  : "border-slate-200 bg-slate-50 focus-within:border-indigo-700"
+                  : "border-violet-100 bg-violet-50/50 focus-within:border-violet-700"
               }`}
             >
               <FaEnvelope
                 aria-hidden="true"
-                className={`shrink-0 ${errors.email ? "text-rose-400" : "text-slate-400 group-focus-within:text-indigo-800"}`}
+                className={`shrink-0 ${errors.email ? "text-rose-400" : "text-slate-400 group-focus-within:text-violet-800"}`}
               />
               <input
                 {...register("email")}
@@ -147,12 +147,12 @@ const CreateAccountForm = () => {
               className={`group flex h-14 items-center gap-3.5 rounded-xl border px-4 transition focus-within:bg-white focus-within:shadow-[0_8px_24px_-14px_rgba(45,32,101,0.45)] ${
                 errors.password
                   ? "border-rose-400 bg-rose-50"
-                  : "border-slate-200 bg-slate-50 focus-within:border-indigo-700"
+                  : "border-violet-100 bg-violet-50/50 focus-within:border-violet-700"
               }`}
             >
               <FaLock
                 aria-hidden="true"
-                className={`shrink-0 ${errors.password ? "text-rose-400" : "text-slate-400 group-focus-within:text-indigo-800"}`}
+                className={`shrink-0 ${errors.password ? "text-rose-400" : "text-slate-400 group-focus-within:text-violet-800"}`}
               />
               <input
                 {...register("password")}
@@ -167,7 +167,7 @@ const CreateAccountForm = () => {
                 type="button"
                 onClick={() => setShowPassword((visible) => !visible)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="shrink-0 rounded-md p-1 text-slate-400 transition hover:text-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-700"
+                className="shrink-0 rounded-md p-1 text-slate-400 transition hover:text-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700"
               >
                 {showPassword ? <FaEyeSlash aria-hidden="true" /> : <FaEye aria-hidden="true" />}
               </button>
@@ -182,7 +182,7 @@ const CreateAccountForm = () => {
           <button
             type="submit"
             disabled={loading}
-            className="group mt-2 flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-BLUE px-5 text-sm font-extrabold text-white shadow-lg shadow-indigo-950/15 transition hover:-translate-y-0.5 hover:bg-[#21164f] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+            className="group mt-2 flex h-14 w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#6023bb] to-[#a41984] px-5 text-sm font-extrabold text-white shadow-lg shadow-violet-950/15 transition enabled:hover:brightness-110 enabled:hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -201,7 +201,7 @@ const CreateAccountForm = () => {
         <p className="mt-7 text-center text-sm text-slate-600">
           Already have an account?{" "}
           <Link
-            className="font-extrabold text-indigo-800 underline decoration-indigo-300 underline-offset-4 hover:decoration-indigo-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"
+            className="font-extrabold text-violet-800 underline decoration-violet-300 underline-offset-4 hover:decoration-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
             to="/login"
           >
             Sign in

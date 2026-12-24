@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -10,14 +9,6 @@ const features = [
 
 const HomePage = () => (
   <main className="relative min-h-screen overflow-hidden bg-[#050816] text-white">
-    <Helmet>
-      <title>Beta 1 Trading Simulator | T.O Analytics</title>
-      <meta
-        name="description"
-        content="Try the new T.O Analytics Beta 1 paper-trading simulator and practise U.S. stock trading with virtual money."
-      />
-      <meta name="robots" content="index, follow" />
-    </Helmet>
 
     <div className="pointer-events-none absolute inset-0">
       <div className="absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-blue-600/20 blur-[120px]" />

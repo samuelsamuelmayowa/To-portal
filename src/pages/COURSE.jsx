@@ -1,4 +1,4 @@
-import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { Toaster, toast } from "sonner";
 import { useState, useEffect, useContext, useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -13,7 +13,6 @@ import {
   FaClock,
 } from "react-icons/fa6";
 import CartItemContext from "../context/CartItemContext";
-import { Helmet } from "react-helmet";
 
 const pageMotion = {
   hidden: { opacity: 0 },
@@ -78,7 +77,6 @@ const COURSE = () => {
   const isInView = useInView(whatToLearnRef, { once: true, amount: 0.2 });
 
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const { course } = useParams();
 
   const {
@@ -105,9 +103,6 @@ const COURSE = () => {
   if (!singleCourse) {
     return (
       <div className="min-h-screen bg-white px-6 py-40 text-center">
-        <Helmet>
-          <title>Course Not Found | T.O Analytics</title>
-        </Helmet>
 
         <h1 className="text-3xl font-black text-slate-950 md:text-5xl">
           Course Not Found
@@ -141,9 +136,7 @@ const COURSE = () => {
     (item) => item.id === singleCourse.id
   );
 
-  const courseDescription = `${singleCourse.courseName} course by T.O Analytics. ${singleCourse.description}`
-    .replace(/\s+/g, " ")
-    .slice(0, 160);
+
 
   const buyCourse = () => {
     if (token) {
@@ -184,15 +177,6 @@ const COURSE = () => {
       animate="visible"
       className="overflow-hidden bg-white text-slate-950"
     >
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>{singleCourse.courseName} | T.O Analytics</title>
-        <link rel="canonical" href={`https://www.to-analytics.com${pathname}`} />
-        <meta name="description" content={courseDescription} />
-        <meta property="og:title" content={`${singleCourse.courseName} Course | T.O Analytics`} />
-        <meta property="og:description" content={courseDescription} />
-        <meta property="og:url" content={`https://www.to-analytics.com${pathname}`} />
-      </Helmet>
 
       {/* ================= HERO ================= */}
       <section className="relative min-h-screen overflow-hidden bg-slate-950 px-6 pb-20 pt-28 text-white md:px-16 lg:px-24">
