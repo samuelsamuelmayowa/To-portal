@@ -357,7 +357,7 @@ const router = createBrowserRouter([
         element: (
           <>
             <NavBar />
-            <div className="pt-16 sm:pt-[72px]">
+            <div className="pt-20 sm:pt-24">
               {lazyPage(LazyLinuxStudio)}
             </div>
           </>

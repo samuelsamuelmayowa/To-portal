@@ -1,8 +1,8 @@
+import useStudioTheme from "../components/useStudioTheme";
+import StudioThemeToggle from "../components/StudioThemeToggle";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
-  Sun,
-  Moon,
   ArrowLeft,
   ArrowRight,
   BookOpen,
@@ -178,7 +178,7 @@ function AppHeader({ dark, onToggleTheme }) {
           </span>
         </Link>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={onToggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="rounded-xl border border-slate-200 bg-white p-2.5 text-blue-700">{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+          <StudioThemeToggle dark={dark} onToggle={onToggleTheme} />
           <span className="hidden items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 sm:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
             Training environment
@@ -371,12 +371,7 @@ export default function HomeSkill() {
   const location = useLocation();
   const { token } = useStateContext();
 
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem("to_2026_portal_theme") === "dark"; } catch { return false; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem("to_2026_portal_theme", dark ? "dark" : "light"); } catch { /* Storage may be unavailable. */ }
-  }, [dark]);
+  const [dark, setDark] = useStudioTheme();
   const [screen, setScreen] = useState("welcome");
   const [role, setRole] = useState("analyst");
   const [level, setLevel] = useState("entry");
@@ -518,51 +513,51 @@ export default function HomeSkill() {
   };
 
   return (
-    <div className="skill-campus min-h-screen bg-[#f4f7fb] font-sans text-slate-900 selection:bg-blue-100" data-theme={dark ? "dark" : "light"}>
+    <div className="skill-campus studio-appearance min-h-screen font-sans selection:bg-blue-100" data-theme={dark ? "dark" : "light"}>
       <AppHeader dark={dark} onToggleTheme={() => setDark(value => !value)} />
 
       {screen === "welcome" && (
-        <main>
-          <section className="skill-feature bg-[radial-gradient(ellipse_at_top_right,_#164e83_0%,_#0a192c_57%,_#071426_100%)] text-white">
-            <div className="mx-auto grid max-w-[1580px] gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.06fr_.94fr] lg:items-center lg:px-10 lg:py-24">
+        <main className="mx-auto max-w-[1580px]">
+          <section className="studio-campus-heading mx-3 mt-4 rounded-3xl border sm:mx-5 lg:mx-7">
+            <div className="mx-auto grid max-w-[1580px] gap-12 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-[1.06fr_.94fr] lg:items-center lg:px-7 lg:py-16">
               <div>
-                <Label dark>Career readiness platform</Label>
+                <Label>Career readiness platform</Label>
                 <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.09] tracking-[-0.045em] sm:text-5xl xl:text-[62px]">
                   Prepare for the work.<br />Prove what you know.
                 </h1>
                 <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
                   Practice role-specific Splunk interviews and workplace scenarios in a structured assessment environment. Review your answers and identify where to improve.
                 </p>
-                <div className="mt-9 flex flex-wrap items-center gap-3">
-                  <Link to={token ? "/toskillab/workplace" : "/login"} state={token ? undefined : { from: "/toskillab/workplace" }} className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/50 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/20">
+                <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+                  <Link to={token ? "/toskillab/workplace" : "/login"} state={token ? undefined : { from: "/toskillab/workplace" }} className="inline-flex items-center justify-center gap-2 rounded-xl skill-secondary border px-6 py-3.5 text-sm font-semibold transition">
                     {employment ? "Enter workplace" : token ? "Workspace access" : "Login to workspace"} <BriefcaseBusiness size={17} />
                   </Link>
-                  <a href="#configure-assessment" className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-400">
+                  <a href="#configure-assessment" className="inline-flex items-center justify-center gap-2 rounded-xl studio-primary px-6 py-3.5 text-sm font-semibold transition">
                     Configure assessment <ArrowRight size={17} aria-hidden="true" />
                   </a>
-                  <a href="#assessment-process" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/5">
+                  <a href="#assessment-process" className="inline-flex items-center justify-center gap-2 rounded-xl skill-secondary border px-6 py-3.5 text-sm font-semibold transition">
                     How it works <ChevronRight size={16} aria-hidden="true" />
                   </a>
                 </div>
-                <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-xs font-medium text-slate-400 sm:text-sm">
+                <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 pt-6 text-xs font-medium text-slate-400 sm:text-sm">
                   <span className="flex items-center gap-2"><Check size={15} className="text-blue-400" /> Role-specific questions</span>
                   <span className="flex items-center gap-2"><Check size={15} className="text-blue-400" /> Practical scenarios</span>
                   <span className="flex items-center gap-2"><Check size={15} className="text-blue-400" /> Answer review</span>
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#102037] shadow-[0_30px_80px_rgba(0,0,0,.22)]">
-                <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                   <div className="flex items-center gap-2.5 text-sm font-semibold"><TerminalSquare size={18} className="text-blue-400" /> Assessment workspace</div>
-                  <span className="rounded-md border border-white/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Preview</span>
+                  <span className="rounded-md border border-slate-200 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Preview</span>
                 </div>
                 <div className="space-y-6 p-5 sm:p-7">
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Selected track</span>
                       <p className="mt-2 text-sm font-semibold">{selectedRole?.title}</p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Experience level</span>
                       <p className="mt-2 text-sm font-semibold">{selectedLevel.name}</p>
                     </div>

@@ -1,0 +1,13 @@
+.paper-trading {
+  --trade-positive: #047857;
+  --trade-negative: #be123c;
+  --trade-warning: #92400e;
+}
+.paper-trading[data-theme="dark"] {
+  --trade-positive: #6ee7b7;
+  --trade-negative: #fda4af;
+  --trade-warning: #fde68a;
+}
+.paper-trading [role="tab"][aria-selected="true"] {
+  box-shadow: inset 0 -2px var(--studio-accent);
+}

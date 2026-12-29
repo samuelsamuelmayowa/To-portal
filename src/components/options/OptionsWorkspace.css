@@ -70,3 +70,50 @@
   .options-workspace .op-order-summary dd { @apply font-mono; }
   .options-workspace .op-primary { @apply w-full border-sky-500 bg-sky-500 py-3 font-semibold text-slate-950 hover:bg-sky-400 hover:text-slate-950; }
   .options-workspace .op-primary:disabled, .options-workspace .op-primary:disabled:hover { @apply cursor-not-allowed border-slate-700 bg-slate-800 text-slate-400 opacity-100; }
+
+.paper-trading .options-workspace,
+.paper-trading .options-workspace :is(h2, h3, .op-spot-price, .op-strike) {
+  color: var(--studio-text);
+}
+.paper-trading .options-workspace :is(.op-panel, .op-search-results) {
+  background: var(--studio-panel);
+}
+.paper-trading .options-workspace :is(.op-panel, .op-search-results, .op-journey, td, button, input, select, .op-tag) {
+  border-color: var(--studio-line);
+}
+.paper-trading .options-workspace :is(.op-journey, input:not([type="range"]), select, .op-toggle, th, .op-tag, .op-greeks) {
+  background: var(--studio-soft);
+  color: var(--studio-text);
+}
+.paper-trading .options-workspace :is(.op-title p, .op-account span, .op-note, .op-journey summary, .op-journey > div, label, .op-muted, td small, .op-empty, dt) {
+  color: var(--studio-muted);
+}
+.paper-trading .options-workspace :is(.op-eyebrow, .op-slider strong, .op-atm, .op-journey summary span) {
+  color: var(--studio-link);
+}
+.paper-trading .options-workspace :is(.op-disclosure, .op-toggle button[aria-pressed="true"], .op-spot td, .op-selected) {
+  background: var(--studio-tint);
+  color: var(--studio-link);
+}
+.paper-trading .options-workspace :is(.op-source, .op-positive, .op-itm.op-tag, .op-success) {
+  color: var(--trade-positive);
+}
+.paper-trading .options-workspace :is(.op-negative, .op-error) {
+  color: var(--trade-negative);
+}
+.paper-trading .options-workspace .op-warning { color: var(--trade-warning); }
+.paper-trading .options-workspace .op-error { background: rgb(244 63 94 / 10%); }
+.paper-trading .options-workspace .op-warning { background: rgb(245 158 11 / 10%); }
+.paper-trading .options-workspace .op-success { background: rgb(16 185 129 / 10%); }
+.paper-trading .options-workspace button:hover:not(:disabled) {
+  border-color: var(--studio-accent);
+  color: var(--studio-link);
+}
+.paper-trading .options-workspace .op-primary:not(:disabled) {
+  background: var(--studio-accent);
+  color: white;
+}
+.paper-trading .options-workspace .op-primary:disabled {
+  background: var(--studio-soft);
+  color: var(--studio-muted);
+}

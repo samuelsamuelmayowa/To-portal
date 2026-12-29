@@ -1,8 +1,28 @@
 /* SkillLab follows the materials campus palette and saved theme. */
-.skill-campus{color-scheme:light;--skill-panel:#fff;--skill-soft:#f7faff;--skill-text:#0f172a;--skill-muted:#64748b;--skill-line:#e2e8f0;--skill-tint:#eff6ff;--skill-link:#1d4ed8}
-.skill-campus[data-theme="dark"]{color-scheme:dark;background:#071426;color:#f8fafc;--skill-panel:#102037;--skill-soft:#14283f;--skill-text:#f8fafc;--skill-muted:#94a3b8;--skill-line:#293951;--skill-tint:#1d3857;--skill-link:#7dd3fc}
-.skill-campus .skill-feature{color:#fff;--skill-panel:#102037;--skill-soft:#14283f;--skill-text:#f8fafc;--skill-muted:#94a3b8;--skill-line:#293951;--skill-tint:#1d3857;--skill-link:#7dd3fc}
-.skill-campus :focus-visible{outline-color:#0a62d2}
+.skill-campus {
+  --skill-panel: var(--studio-panel);
+  --skill-soft: var(--studio-soft);
+  --skill-text: var(--studio-text);
+  --skill-muted: var(--studio-muted);
+  --skill-line: var(--studio-line);
+  --skill-tint: var(--studio-tint);
+  --skill-link: var(--studio-link);
+}
+.skill-campus .skill-secondary {
+  border-color: var(--studio-line);
+  background: var(--studio-soft);
+  color: var(--studio-link);
+}
+.skill-campus .skill-secondary:hover {
+  background: var(--studio-tint);
+}
+.skill-campus .studio-campus-heading [class~="text-slate-300"] {
+  color: var(--studio-muted);
+}
+.skill-campus > header {
+  background: var(--studio-panel);
+  border-color: var(--studio-line);
+}
 .skill-campus [class~="bg-[#f7faff]"]{background-color:var(--skill-soft)}
 .skill-campus [class~="bg-blue-100"]{background-color:var(--skill-tint)}
 .skill-campus [class~="bg-blue-50"]{background-color:var(--skill-tint)}
@@ -36,5 +56,8 @@
 .skill-campus [class~="from-blue-950"]{--tw-gradient-from:#1e3a8a var(--tw-gradient-from-position)}
 .skill-campus [class~="bg-white"]{box-shadow:0 1px 3px #0f172a05}
 .skill-campus input,.skill-campus select,.skill-campus textarea{color:var(--skill-text);background:var(--skill-soft);border-color:var(--skill-line)}
-.skill-campus .skill-feature{border-radius:0}
+.skill-campus .skill-feature {
+  --skill-muted: var(--studio-dark-muted);
+  --skill-link: var(--studio-dark-link);
+}
 .skill-campus section.skill-feature:not(:first-child){border-radius:24px}

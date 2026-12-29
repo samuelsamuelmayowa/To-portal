@@ -1,0 +1,16 @@
+.studio-appearance{--studio-dark-muted:#94a3b8;--studio-dark-link:#7dd3fc;--studio-bg:#f4f7fb;--studio-panel:#fff;--studio-soft:#f7faff;--studio-input:#f8fafc;--studio-text:#0f172a;--studio-muted:#64748b;--studio-line:#e2e8f0;--studio-accent:#0a62d2;--studio-tint:#eff6ff;--studio-link:#1d4ed8;background:var(--studio-bg);color:var(--studio-text);color-scheme:light}
+.studio-appearance[data-theme="dark"]{--studio-bg:#071426;--studio-panel:#102037;--studio-soft:#14283f;--studio-input:#091a2d;--studio-text:#f8fafc;--studio-muted:var(--studio-dark-muted);--studio-line:#293951;--studio-tint:#1d3857;--studio-link:var(--studio-dark-link);color-scheme:dark}
+.studio-appearance .studio-campus-heading{background:var(--studio-panel);border-color:var(--studio-line);box-shadow:0 1px 3px #0f172a08}
+.studio-appearance .studio-theme-toggle{background:var(--studio-soft);color:var(--studio-link);border-color:var(--studio-line)}
+.studio-appearance :focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 3px;
+}
+
+.studio-appearance .studio-primary {
+  background: var(--studio-accent);
+  color: white;
+}
+.studio-appearance .studio-primary:hover:not(:disabled) {
+  background: #0954b4;
+}

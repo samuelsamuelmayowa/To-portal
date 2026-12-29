@@ -1,7 +1,8 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
+import useStudioTheme from "../useStudioTheme";
+import StudioThemeToggle from "../StudioThemeToggle";
 import "./StudioTheme.css";
-import { Sun, Moon, BookOpen, LayoutDashboard, Database, Bell, Settings2, History, Search, ShieldCheck } from "lucide-react";
+import { BookOpen, LayoutDashboard, Database, Bell, Settings2, History, Search, ShieldCheck } from "lucide-react";
 import { GlassCard } from "./Glass";
 const TABS = [
   { id: "lab", label: "Search & Reporting", Icon: Database },
@@ -13,13 +14,8 @@ const TABS = [
   { id: "admin", label: "Administration", Icon: Settings2 },
 ];
 export default function StudioShell({ active, setActive, sidePanel, headerAction, children }) {
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem("to_2026_portal_theme") === "dark"; } catch { return false; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem("to_2026_portal_theme", dark ? "dark" : "light"); } catch { /* Storage may be unavailable. */ }
-  }, [dark]);
-  return <div className="splunk-campus min-h-screen" data-theme={dark ? "dark" : "light"}>
+  const [dark, setDark] = useStudioTheme();
+  return <div className="splunk-campus studio-appearance min-h-screen" data-theme={dark ? "dark" : "light"}>
     <div className="mx-auto max-w-[1580px] px-3 py-4 sm:px-5 lg:px-7 lg:py-6">
       <header className="studio-campus-heading mb-5 flex flex-wrap items-center justify-between gap-4 rounded-3xl border p-5 sm:p-7">
         <div className="flex min-w-0 items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#2d2065] text-fuchsia-200"><Search size={20}/></div><div className="min-w-0"><p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-fuchsia-300">T.O Analytics <span className="text-slate-600">/</span> Interactive Training</p>
@@ -27,7 +23,7 @@ export default function StudioShell({ active, setActive, sidePanel, headerAction
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {headerAction}
-          <button type="button" onClick={() => setDark(value => !value)} className="studio-theme-toggle rounded-xl border p-2.5" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+          <StudioThemeToggle dark={dark} onToggle={() => setDark(value => !value)} />
         </div>
       </header>
       <GlassCard className="mb-5 overflow-x-auto rounded-2xl p-1.5"><nav aria-label="Studio sections" className="flex min-w-max gap-1">

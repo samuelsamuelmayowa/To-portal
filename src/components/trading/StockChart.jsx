@@ -33,7 +33,7 @@ function orderMarkers(orders, symbol, bars, resolution) {
     }).filter(Boolean).sort((a, b) => lightweightTimeKey(a.time) - lightweightTimeKey(b.time));
 }
 
-export default function StockChart({ symbol, active = true, orders = [] }) {
+export default function StockChart({ symbol, active = true, orders = [], dark }) {
   const hostRef = useRef(null);
   const chartRef = useRef(null);
   const candleRef = useRef(null);
@@ -96,6 +96,20 @@ export default function StockChart({ symbol, active = true, orders = [] }) {
       chart.remove(); chartRef.current = null; candleRef.current = null; volumeRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (dark === undefined || !chartRef.current || !hostRef.current) return;
+    const styles = getComputedStyle(hostRef.current);
+    const panel = styles.getPropertyValue("--studio-panel").trim();
+    const muted = styles.getPropertyValue("--studio-muted").trim();
+    const line = styles.getPropertyValue("--studio-line").trim();
+    chartRef.current.applyOptions({
+      layout: { background: { type: ColorType.Solid, color: panel }, textColor: muted },
+      grid: { vertLines: { color: line }, horzLines: { color: line } },
+      rightPriceScale: { borderColor: line },
+      timeScale: { borderColor: line },
+    });
+  }, [dark]);
 
   useEffect(() => {
     const chart = chartRef.current;
@@ -180,22 +194,22 @@ export default function StockChart({ symbol, active = true, orders = [] }) {
   };
   const activeIndicators = useMemo(() => INDICATORS.filter(([key]) => enabled[key]).map(([, label]) => label), [enabled]);
 
-  return <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-[#0d1420]" aria-labelledby="chart-panel-title">
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-4 py-3"><div><p className="text-xs font-medium uppercase tracking-wider text-slate-500">Market chart</p><h2 id="chart-panel-title" className="text-base font-semibold">{symbol} · Candles</h2></div><div className="flex flex-wrap items-center gap-2">
-      <div className="flex max-w-full gap-1 overflow-x-auto rounded-lg bg-[#080d16] p-1" aria-label="Chart timeframe">{TIMEFRAMES.map((item) => <button key={item.resolution} type="button" aria-pressed={resolution === item.resolution} onClick={() => setResolution(item.resolution)} className={`min-h-9 shrink-0 rounded-md px-2.5 text-xs font-semibold ${resolution === item.resolution ? "bg-slate-700 text-white" : "text-slate-400 hover:text-white"}`}>{item.label}</button>)}</div>
-      <button type="button" onClick={() => setVolumeVisible((value) => !value)} aria-pressed={volumeVisible} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-800 px-2.5 text-xs text-slate-300"><BarChart3 size={14} /> Volume</button>
-      <div className="relative"><button type="button" onClick={() => setIndicatorMenuOpen((open) => !open)} aria-expanded={indicatorMenuOpen} className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-slate-800 px-2.5 text-xs text-slate-300">Indicators <ChevronDown size={13} /></button>{indicatorMenuOpen && <div className="absolute right-0 top-full z-20 mt-2 w-44 rounded-xl border border-slate-700 bg-[#111a28] p-2 shadow-xl">{INDICATORS.map(([key, label, color]) => <label key={key} className="flex min-h-9 cursor-pointer items-center gap-2 px-2 text-xs text-slate-200"><input type="checkbox" checked={Boolean(enabled[key])} onChange={() => toggleIndicator(key)} /><span style={{ color }}>{label}</span></label>)}</div>}</div>
-      <button type="button" onClick={fit} aria-label="Fit chart" title="Fit chart" className="grid size-9 place-items-center rounded-lg border border-slate-800 text-slate-300"><RotateCcw size={14} /></button><button type="button" onClick={fullscreen} aria-label="Toggle fullscreen chart" title="Fullscreen" className="grid size-9 place-items-center rounded-lg border border-slate-800 text-slate-300"><Expand size={14} /></button>
+  return <section className="min-w-0 overflow-hidden rounded-2xl border border-[var(--studio-line)] bg-[var(--studio-panel)]" aria-labelledby="chart-panel-title">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--studio-line)] px-4 py-3"><div><p className="text-xs font-medium uppercase tracking-wider text-[color:var(--studio-muted)]">Market chart</p><h2 id="chart-panel-title" className="text-base font-semibold">{symbol} · Candles</h2></div><div className="flex flex-wrap items-center gap-2">
+      <div className="flex max-w-full gap-1 overflow-x-auto rounded-lg bg-[var(--studio-input)] p-1" aria-label="Chart timeframe">{TIMEFRAMES.map((item) => <button key={item.resolution} type="button" aria-pressed={resolution === item.resolution} onClick={() => setResolution(item.resolution)} className={`min-h-9 shrink-0 rounded-md px-2.5 text-xs font-semibold ${resolution === item.resolution ? "bg-[var(--studio-tint)] text-[color:var(--studio-link)]" : "text-[color:var(--studio-muted)] hover:text-white"}`}>{item.label}</button>)}</div>
+      <button type="button" onClick={() => setVolumeVisible((value) => !value)} aria-pressed={volumeVisible} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--studio-line)] px-2.5 text-xs text-[color:var(--studio-text)]"><BarChart3 size={14} /> Volume</button>
+      <div className="relative"><button type="button" onClick={() => setIndicatorMenuOpen((open) => !open)} aria-expanded={indicatorMenuOpen} className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[var(--studio-line)] px-2.5 text-xs text-[color:var(--studio-text)]">Indicators <ChevronDown size={13} /></button>{indicatorMenuOpen && <div className="absolute right-0 top-full z-20 mt-2 w-44 rounded-xl border border-[var(--studio-line)] bg-[var(--studio-panel)] p-2 shadow-xl">{INDICATORS.map(([key, label, color]) => <label key={key} className="flex min-h-9 cursor-pointer items-center gap-2 px-2 text-xs text-[color:var(--studio-text)]"><input type="checkbox" checked={Boolean(enabled[key])} onChange={() => toggleIndicator(key)} /><span style={{ color }}>{label}</span></label>)}</div>}</div>
+      <button type="button" onClick={fit} aria-label="Fit chart" title="Fit chart" className="grid size-9 place-items-center rounded-lg border border-[var(--studio-line)] text-[color:var(--studio-text)]"><RotateCcw size={14} /></button><button type="button" onClick={fullscreen} aria-label="Toggle fullscreen chart" title="Fullscreen" className="grid size-9 place-items-center rounded-lg border border-[var(--studio-line)] text-[color:var(--studio-text)]"><Expand size={14} /></button>
     </div></div>
-    <div className="flex flex-wrap gap-2 px-4 pt-3">{activeIndicators.map((label) => <span key={label} className="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-[10px] text-slate-400">{label}</span>)}</div>
+    <div className="flex flex-wrap gap-2 px-4 pt-3">{activeIndicators.map((label) => <span key={label} className="rounded-md border border-[var(--studio-line)] bg-[var(--studio-soft)] px-2 py-1 text-[10px] text-[color:var(--studio-muted)]">{label}</span>)}</div>
     <div className="relative h-[340px] w-full sm:h-[420px]" aria-label={`${symbol} ${TIMEFRAMES.find((item) => item.resolution === resolution)?.label} candlestick chart`}>
       <div ref={hostRef} className="absolute inset-0" />
-      {loading && <div className="absolute inset-0 z-10 grid place-items-center bg-[#0d1420]/75 text-sm text-slate-300" role="status">Loading {symbol} history…</div>}
-      {!loading && error && <div className="absolute inset-0 z-10 grid place-items-center bg-[#0d1420]/85 p-5 text-center"><div><p className="font-semibold text-slate-200">{error}</p><p className="mt-2 text-xs text-slate-500">Check the symbol or market-data connection, then choose another timeframe.</p></div></div>}
-      {!loading && !error && empty && <div className="absolute inset-0 z-10 grid place-items-center text-sm text-slate-500">No candles are available for {symbol} at this timeframe.</div>}
+      {loading && <div className="absolute inset-0 z-10 grid place-items-center bg-[var(--studio-panel)] text-sm text-[color:var(--studio-text)]" role="status">Loading {symbol} history…</div>}
+      {!loading && error && <div className="absolute inset-0 z-10 grid place-items-center bg-[var(--studio-panel)] p-5 text-center"><div><p className="font-semibold text-[color:var(--studio-text)]">{error}</p><p className="mt-2 text-xs text-[color:var(--studio-muted)]">Check the symbol or market-data connection, then choose another timeframe.</p></div></div>}
+      {!loading && !error && empty && <div className="absolute inset-0 z-10 grid place-items-center text-sm text-[color:var(--studio-muted)]">No candles are available for {symbol} at this timeframe.</div>}
     </div>
-    <div className="flex items-center justify-between border-t border-slate-800 px-4 py-2 text-[10px] text-slate-600"><span>Alpaca market data · {bars.length} historical candles</span><span>Indicators: calculated from chart bars</span></div>
+    <div className="flex items-center justify-between border-t border-[var(--studio-line)] px-4 py-2 text-[10px] text-[color:var(--studio-muted)]"><span>Alpaca market data · {bars.length} historical candles</span><span>Indicators: calculated from chart bars</span></div>
   </section>;
 }
 
-StockChart.propTypes = { symbol: PropTypes.string.isRequired, active: PropTypes.bool, orders: PropTypes.arrayOf(PropTypes.object) };
+StockChart.propTypes = { symbol: PropTypes.string.isRequired, active: PropTypes.bool, orders: PropTypes.arrayOf(PropTypes.object), dark: PropTypes.bool };
