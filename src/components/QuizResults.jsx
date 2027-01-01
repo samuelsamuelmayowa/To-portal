@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useStateContext } from "../context/ContextProvider";
 import { cookieAuthApi } from "../lib/cookieAuth";
+import { learningInsightsEnabled } from "../lib/learningInsightsFlag";
 
 const QuizResults = () => {
   const { token, user, authLoading } = useStateContext();
@@ -39,6 +41,11 @@ const QuizResults = () => {
 
   if (authLoading) return <div className="min-h-screen p-6 text-center">Loading your session…</div>;
   if (!token || !userEmail) return <div className="min-h-screen p-6 text-center">Sign in to view your quiz results.</div>;
+  const insightsLink = learningInsightsEnabled && (
+    <Link className="text-blue-600 dark:text-blue-300 underline" to="/dashboard/learning-insights">
+      My Learning Insights
+    </Link>
+  );
 
   if (loading)
     return (
@@ -52,6 +59,7 @@ const QuizResults = () => {
       <div className="text-center p-6 mt-20 min-h-screen md:pt-32">
         <h2 className="text-xl font-bold mb-2">No Quiz Attempts Found 😅</h2>
         <p>Take your first Splunk test to see your results here.</p>
+        {insightsLink}
       </div>
     );
 
@@ -69,6 +77,7 @@ const QuizResults = () => {
           <p className="text-sm text-gray-500 dark:text-gray-400">
             View all your past test performances
           </p>
+          {insightsLink}
         </div>
 
         <div className="flex items-center gap-4">

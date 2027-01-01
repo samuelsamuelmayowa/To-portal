@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useStateContext } from "../context/ContextProvider";
 import { cookieAuthFetch } from "../lib/cookieAuth";
 import { API_ORIGIN } from "../lib/apiOrigin";
+import { learningInsightsEnabled } from "../lib/learningInsightsFlag";
 import jsPDF from "jspdf";
 const Quiz = ({ data }) => {
   const api = API_ORIGIN;
@@ -535,7 +536,7 @@ const Quiz = ({ data }) => {
         <p className="text-lg font-semibold text-gray-800 mb-4">
           Your Score: <span className="text-blue-600">{score}</span>
         </p>
-        {import.meta.env.VITE_LEARNING_INSIGHTS_LOCAL === "1" && (
+        {learningInsightsEnabled && (
           <a className="mb-4 block underline" href="/dashboard/learning-insights">My Learning Insights</a>
         )}
 

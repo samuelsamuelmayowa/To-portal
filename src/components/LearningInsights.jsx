@@ -3,7 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { useStateContext } from "../context/ContextProvider";
 import { cookieAuthApi } from "../lib/cookieAuth";
 
-export const learningInsightsEnabled = import.meta.env.VITE_LEARNING_INSIGHTS_LOCAL === "1";
+import { learningInsightsEnabled } from "../lib/learningInsightsFlag";
 const percent = (value) => value == null ? "Unavailable" : `${value.toFixed(1)}%`;
 const panel = "space-y-4 rounded-xl border border-slate-300 bg-white p-5 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white";
 const action = "rounded px-2 py-1 font-medium underline focus-visible:outline focus-visible:outline-2";
@@ -66,7 +66,7 @@ function StudentReport() {
   const data = state?.data;
   return <section className={panel}>
     <h1 className="text-2xl font-bold">My Learning Insights</h1>
-    <p>Local sample data</p>
+    {data?.sampleData && <p>Local sample data</p>}
     {!state && <p role="status">Loading your practice history…</p>}
     {state?.message && <p role="alert">{state.message}</p>}
     {data && <>
@@ -143,7 +143,7 @@ export function InstructorInsights({ enabled }) {
       {exam.distribution && <Bars title="Score distribution" series={exam.distribution.map((count, index) =>
         ({ label: ["0–<25%", "25–<50%", "50–<75%", "75–100%"][index], text: count, value: count, max: exam.attempts }))} />}
     </article>)}
-    {import.meta.env.VITE_LEARNING_ML_LOCAL === "1" && <ExperimentalPanel />}
+    {state?.data?.sampleData && import.meta.env.VITE_LEARNING_ML_LOCAL === "1" && <ExperimentalPanel />}
   </section>;
 }
 
