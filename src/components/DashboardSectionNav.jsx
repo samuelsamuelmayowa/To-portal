@@ -10,6 +10,8 @@ const splunkPages = [
   { label: "Quiz Center", to: "/dashboard/takequiz" },
   // { label: "Splunk Quiz", to: "/dashboard/quiz" },
   { label: "Results", to: "/dashboard/result" },
+  ...(import.meta.env.VITE_LEARNING_INSIGHTS_LOCAL === "1"
+    ? [{ label: "My Learning Insights", to: "/dashboard/learning-insights" }] : []),
   { label: "Splunk Lab", to: "/dashboard/lab" },
   // { label: "Career Roadmap", to: "/dashboard/map" },
   // { label: "Commands", to: "/dashboard/commands" },
@@ -38,6 +40,7 @@ export default function DashboardSectionNav() {
     "/dashboard/takequiz",
     "/dashboard/quiz",
     "/dashboard/result",
+    "/dashboard/learning-insights",
     "/dashboard/lab",
     "/dashboard/map",
     "/dashboard/commands",

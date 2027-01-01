@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useStateContext } from "../context/ContextProvider";
 import { cookieAuthApi } from "../lib/cookieAuth";
+import { InstructorInsights, ProductionMLPanel } from "./LearningInsights";
 
 import {
   FaChartLine,
@@ -261,6 +262,8 @@ const SeeQuiz = () => {
         </div>
       </section>
 
+      <InstructorInsights enabled={isAdmin} />
+      {isAdmin && import.meta.env.VITE_LEARNING_ML_PRODUCTION === "1" && <ProductionMLPanel />}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <ResultStatCard
           title="Submissions"

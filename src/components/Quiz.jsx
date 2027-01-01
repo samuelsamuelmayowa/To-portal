@@ -297,6 +297,7 @@ const Quiz = ({ data }) => {
         score: calculatedScore,
         totalQuestions,
         missedQuestions: missed,
+        ...(data.sittingToken ? { sittingToken: data.sittingToken } : {}),
       };
 
       console.log("Submitting result:", resultData);
@@ -534,6 +535,9 @@ const Quiz = ({ data }) => {
         <p className="text-lg font-semibold text-gray-800 mb-4">
           Your Score: <span className="text-blue-600">{score}</span>
         </p>
+        {import.meta.env.VITE_LEARNING_INSIGHTS_LOCAL === "1" && (
+          <a className="mb-4 block underline" href="/dashboard/learning-insights">My Learning Insights</a>
+        )}
 
         <button
           onClick={() => setShowReview(!showReview)}
