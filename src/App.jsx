@@ -70,6 +70,7 @@ const LazySession = React.lazy(() => import("./components/Session"));
 const LazyMaterials = React.lazy(() => import("./components/Materials"));
 const LazyResetPassword = React.lazy(() => import("./pages/ResetPassword"));
 const LazySeeQuiz = React.lazy(() => import("./components/SeeQuiz"));
+const LazyLearningInsights = React.lazy(() => import("./components/LearningInsights"));
 const LazyCancel = React.lazy(() => import("./pages/Cancel"));
 const LazyStudentDashboard = React.lazy(() => import("./components/CheckC"));
 const LazyStockPortal = React.lazy(() => import("./components/StockPortal"));
@@ -400,6 +401,7 @@ const router = createBrowserRouter([
           { path: "linux", element: <CourseAccessGate courseId="linux">{lazyPage(LazyLinuxCourse)}</CourseAccessGate> },
           { path: "stockside", element: <CourseAccessGate courseId="stock-options">{lazyPage(LazyStockDashboard)}</CourseAccessGate> },
           { path: "result", element: lazyPage(LazyQuizResults) },
+          { path: "learning-insights", element: lazyPage(LazyLearningInsights) },
           { path: "stockportal", element: lazyPage(LazyStockPortal) },
           {
             path: "stock-quiz",

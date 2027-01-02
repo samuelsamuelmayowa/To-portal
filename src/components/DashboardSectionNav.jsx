@@ -1,5 +1,6 @@
 import { LineChart, GraduationCap } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
+import { learningInsightsEnabled } from "../lib/learningInsightsFlag";
 
 const splunkPages = [
   { label: "My Courses", to: "/dashboard/myCourses" },
@@ -10,6 +11,8 @@ const splunkPages = [
   { label: "Quiz Center", to: "/dashboard/takequiz" },
   // { label: "Splunk Quiz", to: "/dashboard/quiz" },
   { label: "Results", to: "/dashboard/result" },
+  ...(learningInsightsEnabled
+    ? [{ label: "My Learning Insights", to: "/dashboard/learning-insights" }] : []),
   { label: "Splunk Lab", to: "/dashboard/lab" },
   // { label: "Career Roadmap", to: "/dashboard/map" },
   // { label: "Commands", to: "/dashboard/commands" },
@@ -38,6 +41,7 @@ export default function DashboardSectionNav() {
     "/dashboard/takequiz",
     "/dashboard/quiz",
     "/dashboard/result",
+    "/dashboard/learning-insights",
     "/dashboard/lab",
     "/dashboard/map",
     "/dashboard/commands",
