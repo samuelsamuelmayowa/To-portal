@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+import StudentInsightsDashboard from "./StudentInsightsDashboard";
 import { useStateContext } from "../context/ContextProvider";
 import { cookieAuthApi } from "../lib/cookieAuth";
 
@@ -37,17 +38,6 @@ function useReport(endpoint) {
     () => setRevision(value => value + 1)];
 }
 
-function Guidance({ summary }) {
-  if (!summary.count) return <p>Complete a practice quiz to start your history.</p>;
-  if (summary.count === 1) return <p>Try this practice quiz again when you are ready to compare scores.</p>;
-  if (summary.change == null) return <p>{summary.mixedVersions
-    ? "These scores span different or unknown exam versions. Review the scores individually."
-    : "Some attempts cannot be ordered reliably. Review your saved scores before trying again."}</p>;
-  if (summary.change < 0) return <p>Your latest score was lower than your first. Review the feedback from your practice quiz, then try again.</p>;
-  if (summary.change > 0) return <p>Your latest score improved. Keep practicing to see whether the improvement holds.</p>;
-  return <p>Your first and latest scores are equal. Review your quiz feedback before your next attempt.</p>;
-}
-
 function Bars({ title, series }) {
   return <ul aria-label={title} className="space-y-1">
     {series.map(({ label, text, value, max }) => <li key={label}>
@@ -57,44 +47,19 @@ function Bars({ title, series }) {
   </ul>;
 }
 
-function StudentReport() {
+function StudentReport({ firstName }) {
   const [exam, setExam] = useState("");
   const [page, setPage] = useState(1);
-  const query = new URLSearchParams({ page: String(page) });
+  const query = new URLSearchParams({ page: "1" });
   if (exam) query.set("exam", exam);
-  const [state, retry] = useReport(`/api/me/learning-insights?${query}`);
+  const [state, refreshOverview] = useReport(`/api/me/learning-insights?${query}`);
   const data = state?.data;
-  return <section className={panel}>
-    <h1 className="text-2xl font-bold">My Learning Insights</h1>
-    {data?.sampleData && <p>Local sample data</p>}
-    {!state && <p role="status">Loading your practice history…</p>}
-    {state?.message && <p role="alert">{state.message}</p>}
-    {data && <>
-      <label className="block">Practice exam <select value={data.exam}
-        className="rounded border border-slate-500 bg-transparent p-2"
-        onChange={event => { setExam(event.target.value); setPage(1); }}>
-        {data.exams.map(item => <option className="text-slate-900" key={item.id} value={item.id}>{item.name}</option>)}
-      </select></label>
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        {Object.entries({
-          Attempts: data.summary.count, Latest: percent(data.summary.latest), Average: percent(data.summary.average),
-          Highest: percent(data.summary.highest), Lowest: percent(data.summary.lowest),
-          "Change since first": data.summary.change == null ? "Unavailable" : `${data.summary.change.toFixed(1)} pts`,
-        }).map(([label, value]) => <div key={label}><dt>{label}</dt><dd className="font-bold">{value}</dd></div>)}
-      </dl>
-      <Guidance summary={data.summary} />
-      <ol aria-label="Practice score history, newest first" className="space-y-2">
-        {data.history.map((item, index) => <li key={index}>
-          <span>{item.date ? new Date(item.date).toLocaleDateString() : "Date unavailable"} · {percent(item.percentage)}</span>
-          <progress aria-hidden="true" value={item.percentage} max="100" className="block w-full accent-teal-700 dark:accent-teal-400" />
-        </li>)}
-      </ol>
-      {page > 1 && <button className={action} onClick={() => setPage(page - 1)}>Newer attempts</button>}
-      {data.hasMore && <button className={action} onClick={() => setPage(page + 1)}>Older attempts</button>}
-      <Link className={action} to="/dashboard/quiz">Practice quizzes</Link>
-    </>}
-    <button className={action} onClick={retry}>{state?.message ? "Retry" : "Refresh"}</button>
-  </section>;
+  const pageQuery = new URLSearchParams({ page: String(page), exam: data?.exam ?? "" });
+  const [pageState, retryPage] = useReport(page > 1 && data ? `/api/me/learning-insights?${pageQuery}` : null);
+  return <StudentInsightsDashboard firstName={firstName} data={data} error={state?.message}
+    page={page} setPage={setPage} pageState={pageState} retryPage={retryPage}
+    refresh={() => { refreshOverview(); retryPage(); }}
+    onExamChange={value => { setExam(value); setPage(1); }} />;
 }
 
 export default function LearningInsights() {
@@ -102,7 +67,8 @@ export default function LearningInsights() {
   if (!learningInsightsEnabled) return <Navigate to="/dashboard/result" replace />;
   if (authLoading) return <p role="status">Checking your session…</p>;
   if (!user?.email) return <Navigate to="/login" replace />;
-  return <StudentReport key={user.id ?? user.email} />;
+  const firstName = (user.firstName || user.name || user.displayName || "").trim().split(/\s+/)[0];
+  return <StudentReport key={user.id ?? user.email} firstName={firstName} />;
 }
 
 export function InstructorInsights({ enabled }) {
