@@ -78,14 +78,14 @@ export default function DashboardSectionNav() {
             </div>
           </div>
 
-          <div className="dashboard-section-nav-links flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 xl:pb-0">
+          <div className="dashboard-section-nav-links flex min-w-0 flex-1 flex-wrap gap-1.5">
             {pages.map(({ label, to, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                    `inline-flex min-h-10 shrink-0 whitespace-nowrap items-center rounded-xl border px-3.5 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:text-sm ${
+                    `inline-flex min-h-10 max-w-full items-center rounded-xl border px-2.5 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:px-3.5 sm:text-sm ${
                     isActive
                       ? "border-blue-200 bg-blue-50 text-blue-800 shadow-sm dark:border-blue-900 dark:bg-blue-950/70 dark:text-blue-200"
                       : "border-transparent text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-slate-950 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-900 dark:hover:text-white"
